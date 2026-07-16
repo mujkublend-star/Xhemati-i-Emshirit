@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="sq" dir="ltr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nur ul-Ilm (نور العلم) — Drita e Dijes · Hanafi Fikh &amp; Athari Akide</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Scheherazade+New:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #000000;--bg2: #080808;--bg-card: rgba(15,15,15,0.85);--bg-nav: rgba(0,0,0,0.94);
+  --text: #ffffff;--text-secondary: #b0ada7;--text-muted: #6e6b64;
+  --gold: #c9a84c;--gold-light: #e4cc80;--gold-glow: rgba(201,168,76,0.18);--gold-glow-strong: rgba(201,168,76,0.35);
+  --border: #252520;--glass-border: rgba(255,255,255,0.06);--shadow: 0 2px 8px rgba(0,0,0,0.5), 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-lg: 0 4px 20px rgba(0,0,0,0.6), 0 1px 4px rgba(0,0,0,0.3);--calligraphy-color: #c9a84c;
+  --hero-gradient: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.1) 0%, transparent 55%), linear-gradient(180deg, #000000 0%, #060605 50%, #000000 100%);
+  --card-hover: #1a1a14;--badge-bg: rgba(201,168,76,0.12);--table-stripe: #11110d;--input-bg: #141410;--input-border: #2a2a24;
+  --accent: #c9a84c;--accent2: #c9a84c;--quote-border: #c9a84c;--divider: rgba(201,168,76,0.2);
+}
+[data-theme="light"] {
+  --bg: #ffffff;--bg2: #f8f8f6;--bg-card: rgba(255,255,255,0.82);--bg-nav: rgba(255,255,255,0.92);
+  --text: #000000;--text-secondary: #4a4740;--text-muted: #8a8678;
+  --gold: #b0861c;--gold-light: #d4a834;--gold-glow: rgba(176,134,28,0.1);--gold-glow-strong: rgba(176,134,28,0.2);
+  --border: #e0dcc8;--glass-border: rgba(0,0,0,0.06);--shadow: 0 1px 3px rgba(0,0,0,0.04), 0 2px 8px rgba(0,0,0,0.05);
+  --shadow-lg: 0 2px 6px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.08);--calligraphy-color: #1a1812;
+  --hero-gradient: radial-gradient(ellipse at 50% 0%, rgba(176,134,28,0.08) 0%, transparent 55%), linear-gradient(180deg, #ffffff 0%, #f8f8f4 50%, #ffffff 100%);
+  --card-hover: #fafaf2;--badge-bg: rgba(176,134,28,0.1);--table-stripe: #f5f4ee;--input-bg: #fafaf6;--input-border: #d5d0b8;
+  --accent: #b0861c;--accent2: #b0861c;--quote-border: #b0861c;--divider: rgba(176,134,28,0.18);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;transition:background .6s,color .6s;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--bg-nav);backdrop-filter:blur(22px)saturate(1.6);border-bottom:1px solid var(--border);padding:0 2.5rem;height:68px;display:flex;align-items:center;justify-content:space-between;transition:all .5s}
+nav .logo{font-family:'Amiri',serif;font-size:1.35rem;font-weight:700;color:var(--gold);letter-spacing:0.03em;display:flex;align-items:center;gap:.4rem}
+.nav-links{display:flex;gap:1.8rem;align-items:center;list-style:none}
+.nav-links a{text-decoration:none;color:var(--text-secondary);font-size:.86rem;font-weight:500;transition:all .3s;position:relative;padding:.3rem 0}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1.5px;background:var(--gold);border-radius:1px;transition:width .4s cubic-bezier(.4,0,.2,1)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.theme-toggle{background:none;border:1px solid var(--border);border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:1.05rem;display:flex;align-items:center;justify-content:center;transition:all .4s;color:var(--text-secondary)}
+.theme-toggle:hover{background:var(--gold);color:#0a0a08;border-color:var(--gold)}
+.lang-toggle{background:none;border:1px solid var(--border);border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;transition:all .4s;color:var(--text-secondary);letter-spacing:.02em;margin-left:.3rem}
+.lang-toggle:hover{background:var(--gold);color:#0a0a08;border-color:var(--gold)}
+/* Language visibility */
+html[lang="en"] .sq{display:none}
+html[lang="sq"] .en{display:none}
+html[lang="en"] .sq-inline,html[lang="sq"] .en-inline{display:none}
+.nav-toggle{display:none;background:none;border:none;font-size:1.5rem;color:var(--text);cursor:pointer}
+@media(max-width:860px){nav{padding:0 1.2rem}.nav-links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg-nav);backdrop-filter:blur(22px);padding:1.4rem;border-bottom:1px solid var(--border);gap:1rem}.nav-links.open{display:flex}.nav-toggle{display:block}}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:7rem 2rem 4rem;background:var(--hero-gradient);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 70%, var(--gold-glow) 0%, transparent 50%),radial-gradient(circle at 70% 30%, var(--gold-glow) 0%, transparent 40%);animation:heroGlow 8s ease-in-out infinite alternate}
+@keyframes heroGlow{0%{opacity:.5;transform:scale(1)}100%{opacity:1;transform:scale(1.08)}}
+.hero-content{position:relative;z-index:2;max-width:900px}
+.calligraphy-hero{font-family:'Amiri',serif;font-size:4.8rem;font-weight:700;line-height:1.5;margin-bottom:.6rem;color:var(--gold-light);text-shadow:0 0 60px var(--gold-glow-strong),0 0 120px var(--gold-glow);animation:fadeInDown 1.4s cubic-bezier(.4,0,.2,1)}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:translateY(0)}}
+.calligraphy-hero .line2{display:block;font-size:3.4rem;margin-top:.1rem;color:var(--gold);text-shadow:0 0 40px var(--gold-glow),0 0 80px var(--gold-glow)}
+@media(max-width:600px){.calligraphy-hero{font-size:2.8rem}.calligraphy-hero .line2{font-size:2rem}}
+.hero .subtitle{font-size:1.15rem;color:var(--text-secondary);font-weight:400;margin-bottom:2.5rem;max-width:620px;margin-left:auto;margin-right:auto;animation:fadeInDown 1.4s .2s backwards}
+.hero .cta{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 2.4rem;border-radius:3rem;background:transparent;border:1.5px solid var(--gold);color:var(--gold);text-decoration:none;font-weight:600;font-size:.9rem;letter-spacing:.02em;transition:all .45s;animation:fadeInDown 1.4s .4s backwards}
+.hero .cta:hover{background:var(--gold);color:#0a0a08;box-shadow:0 0 40px var(--gold-glow-strong);transform:translateY(-3px)}
+.scroll-indicator{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);font-size:.72rem;color:var(--text-muted);letter-spacing:.12em;text-transform:uppercase;animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.35}50%{opacity:.8}}
+section{padding:6rem 2rem;position:relative;z-index:1}
+section.alt{background:var(--bg2)}
+.section-title{text-align:center;margin-bottom:4rem}
+.section-title .arabic-flourish{font-family:'Amiri',serif;font-size:2.4rem;color:var(--gold);opacity:.5;margin-bottom:.3rem;letter-spacing:.12em}
+.section-title h2{font-family:'Amiri',serif;font-size:2.8rem;font-weight:700;color:var(--gold);margin-bottom:.5rem;line-height:1.3}
+.section-title .divider{width:60px;height:2px;background:var(--gold);margin:.8rem auto;opacity:.4;border-radius:1px}
+.section-title p{color:var(--text-secondary);max-width:650px;margin:.5rem auto 0;font-size:.95rem}
+.container{max-width:1120px;margin:0 auto}
+.quote-banner{max-width:800px;margin:0 auto 4rem;text-align:center;padding:2.5rem 2rem;position:relative}
+.quote-banner .quote-mark{font-family:'Amiri',serif;font-size:5rem;color:var(--gold);opacity:.15;line-height:1;margin-bottom:-1rem}
+.quote-banner blockquote{font-family:'Amiri',serif;font-size:1.35rem;font-style:italic;color:var(--text);line-height:1.7;margin:.6rem 0}
+.quote-banner blockquote .arabic{font-family:'Amiri',serif;font-size:1.65rem;color:var(--gold);display:block;margin-bottom:.35rem}
+.quote-banner blockquote .trans{font-family:'Plus Jakarta Sans',sans-serif;font-size:.92rem;color:var(--text-secondary);font-style:normal;font-weight:400;display:block}
+.quote-banner .attribution{font-size:.82rem;color:var(--gold);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-top:.8rem}
+.quote-banner .attribution span{color:var(--text-muted);font-weight:400}
+.glass-card{background:var(--bg-card);backdrop-filter:blur(20px)saturate(1.3);border:1px solid var(--glass-border);border-radius:1.2rem;padding:2.4rem;box-shadow:var(--shadow);transition:all .5s cubic-bezier(.4,0,.2,1)}
+.glass-card:hover{box-shadow:var(--shadow-lg),0 0 30px var(--gold-glow);transform:translateY(-4px);border-color:var(--divider)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.8rem}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.8rem}
+.calligraphy-banner{font-family:'Amiri',serif;font-size:3.2rem;text-align:center;color:var(--gold);opacity:.1;margin:1.5rem 0 0;user-select:none;line-height:1.3;letter-spacing:.08em}
+.calligraphy-sm{font-family:'Amiri',serif;font-size:1.8rem;color:var(--gold);text-align:center;margin:.5rem 0;opacity:.5}
+.scholar-card{background:var(--bg-card);backdrop-filter:blur(14px);border:1px solid var(--glass-border);border-radius:1rem;padding:2rem 1.5rem;text-align:center;box-shadow:var(--shadow);transition:all .5s cubic-bezier(.4,0,.2,1)}
+.scholar-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg),0 0 25px var(--gold-glow);border-color:var(--divider)}
+.scholar-card .icon{font-size:2.8rem;margin-bottom:.6rem}
+.scholar-card h4{font-size:1.08rem;font-weight:700;margin-bottom:.2rem;color:var(--gold)}
+.scholar-card .era{font-size:.78rem;color:var(--text-muted);font-weight:500;margin-bottom:.6rem}
+.scholar-card p{font-size:.85rem;color:var(--text-secondary);line-height:1.6}
+.ranktable-wrapper{overflow-x:auto;border-radius:1rem;box-shadow:var(--shadow)}
+.ranktable{width:100%;border-collapse:collapse;border-radius:1rem;overflow:hidden}
+.ranktable th{background:rgba(201,168,76,0.12);color:var(--gold);padding:1rem 1.3rem;text-align:left;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-bottom:2px solid var(--divider)}
+.ranktable td{padding:.95rem 1.3rem;font-size:.88rem;border-bottom:1px solid var(--border);color:var(--text-secondary)}
+.ranktable tr:last-child td{border-bottom:none}
+.ranktable tr:nth-child(even) td{background:var(--table-stripe)}
+.ranktable tr:hover td{background:var(--card-hover);color:var(--text)}
+.rank-badge{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;font-weight:700;font-size:.82rem}
+.rank-1{background:var(--gold);color:#0a0a08;box-shadow:0 0 12px var(--gold-glow-strong)}
+.rank-2{background:rgba(201,168,76,0.5);color:#0a0a08}
+.rank-3{background:rgba(201,168,76,0.35);color:var(--gold-light)}
+.rank-def{background:var(--badge-bg);color:var(--gold)}
+.book-card{background:var(--bg-card);backdrop-filter:blur(14px);border:1px solid var(--glass-border);border-radius:1rem;padding:1.8rem;box-shadow:var(--shadow);transition:all .5s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;gap:.35rem}
+.book-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg),0 0 20px var(--gold-glow);border-color:var(--divider)}
+.book-card .book-icon{font-family:'Amiri',serif;font-size:1.8rem;color:var(--gold);margin-bottom:.2rem;opacity:.7}
+.book-card h4{font-size:.98rem;font-weight:700;color:var(--gold)}
+.book-card .author{font-size:.78rem;color:var(--text-muted);font-weight:500}
+.book-card .desc{font-size:.83rem;color:var(--text-secondary);line-height:1.6}
+.book-card .tag{display:inline-block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:.25rem .7rem;border-radius:2rem;background:var(--badge-bg);color:var(--gold);margin-top:auto;align-self:flex-start}
+.book-card .level{font-size:.72rem;color:var(--text-muted);margin-top:.2rem}
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1.5px;background:var(--divider)}
+.timeline-item{position:relative;margin-bottom:2rem;padding-left:1.5rem}
+.timeline-item::before{content:'';position:absolute;left:-2.35rem;top:.5rem;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold-glow-strong)}
+.timeline-item .year{font-size:.75rem;color:var(--gold);font-weight:700;letter-spacing:.05em}
+.timeline-item h4{font-size:.95rem;margin:.15rem 0;color:var(--text)}
+.timeline-item p{font-size:.84rem;color:var(--text-secondary)}
+.principle-card{text-align:center;padding:2rem 1.2rem}
+.principle-card .p-icon{font-size:2.6rem;margin-bottom:.5rem}
+.principle-card .p-order{font-family:'Amiri',serif;font-size:1.1rem;color:var(--gold);opacity:.6;margin-bottom:.3rem}
+.principle-card h4{color:var(--gold);font-weight:700;margin-bottom:.3rem}
+.principle-card p{font-size:.84rem;color:var(--text-secondary);line-height:1.6}
+.qa-form{max-width:680px;margin:0 auto}
+.qa-form .form-group{margin-bottom:1.5rem}
+.qa-form label{display:block;font-weight:600;font-size:.86rem;margin-bottom:.35rem;color:var(--text)}
+.qa-form input,.qa-form textarea,.qa-form select{width:100%;padding:.85rem 1rem;border-radius:.7rem;border:1.5px solid var(--input-border);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:.9rem;transition:border-color .4s,box-shadow .4s;resize:vertical}
+.qa-form input:focus,.qa-form textarea:focus,.qa-form select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-glow)}
+.qa-form textarea{min-height:110px}
+.qa-form .submit{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 2.8rem;border-radius:3rem;background:var(--gold);color:#0a0a08;border:none;font-weight:700;font-size:.9rem;cursor:pointer;transition:all .4s;letter-spacing:.02em}
+.qa-form .submit:hover{transform:translateY(-2px);box-shadow:0 0 30px var(--gold-glow-strong)}
+.ideas-list{margin-top:2.5rem;padding:1.8rem;background:var(--bg-card);backdrop-filter:blur(14px);border:1px solid var(--glass-border);border-radius:1rem}
+.ideas-list h4{margin-bottom:1rem;color:var(--gold);font-family:'Amiri',serif;font-size:1.2rem}
+.ideas-list .idea-item{padding:.65rem 0;border-bottom:1px solid var(--border);font-size:.86rem;display:flex;align-items:flex-start;gap:.6rem;color:var(--text-secondary)}
+.ideas-list .idea-item:last-child{border-bottom:none}
+.idea-item .vote{background:var(--badge-bg);color:var(--gold);font-weight:700;font-size:.72rem;padding:.2rem .6rem;border-radius:1rem;white-space:nowrap}
+footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);color:var(--text-muted);font-size:.84rem}
+footer .basmala{font-family:'Amiri',serif;font-size:1.8rem;margin-bottom:.6rem;color:var(--gold);opacity:.4}
+footer .salam{font-family:'Amiri',serif;font-size:1.35rem;margin-bottom:.8rem;color:var(--gold-light);opacity:.45}
+.fade-up{opacity:0;transform:translateY(36px);transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1)}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.fade-up:nth-child(1){transition-delay:0s}.fade-up:nth-child(2){transition-delay:.08s}.fade-up:nth-child(3){transition-delay:.16s}.fade-up:nth-child(4){transition-delay:.24s}.fade-up:nth-child(5){transition-delay:.32s}.fade-up:nth-child(6){transition-delay:.4s}
+.badge{display:inline-block;padding:.3rem .8rem;border-radius:2rem;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.badge-hanafi{background:rgba(201,168,76,0.12);color:var(--gold)}
+.badge-athari{background:rgba(201,168,76,0.08);color:var(--gold-light)}
+.badge-gold{background:var(--gold);color:#0a0a08}
+blockquote.callout{border-left:3px solid var(--gold);padding:1.2rem 1.8rem;margin:2rem 0;background:var(--bg-card);border-radius:0 .8rem .8rem 0;color:var(--text-secondary);font-style:italic}
+blockquote.callout .src{font-size:.8rem;color:var(--gold);margin-top:.5rem;font-style:normal;font-weight:600}
+.subsection-label{font-family:'Amiri',serif;font-size:1.4rem;color:var(--gold);text-align:center;margin:2.5rem 0 1.5rem;opacity:.7}
+.icon-shape{display:inline-block;width:44px;height:44px;border-radius:50%;background:var(--badge-bg);position:relative;vertical-align:middle;transition:all .4s}
+.scholar-card:hover .icon-shape{background:rgba(201,168,76,0.2)}
+.icon-mosque::after,.icon-book::after,.icon-kaaba::after,.icon-books::after,.icon-star::after,.icon-cap::after,.icon-mic::after,.icon-antenna::after,.icon-scale::after,.icon-pillar::after{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:var(--gold)}
+.icon-mosque::after{content:'\262A';font-size:1.3rem}
+.icon-book::after{content:'\25A0';font-size:1rem}
+.icon-kaaba::after{content:'\25C8';font-size:1.6rem}
+.icon-books::after{content:'\2261';font-size:1.8rem;font-weight:700}
+.icon-star::after{content:'\2726';font-size:1.5rem}
+.icon-cap::after{content:'\2B23';font-size:1.6rem}
+.icon-mic::after{content:'\266A';font-size:1.3rem}
+.icon-antenna::after{content:'\25C9';font-size:1.4rem}
+.icon-scale::after{content:'\2696';font-size:1.5rem}
+.icon-pillar::after{content:'\2B1C';font-size:1.2rem}
+.icon-ijma,.icon-qiyas,.icon-istihsan,.icon-urf{color:var(--gold);opacity:.8}
+.icon-allah,.icon-rasul{color:var(--gold);opacity:.9}
+.quran-verse{max-width:780px;margin:0 auto;text-align:center;padding:2rem 0}
+.quran-verse .ayah{font-family:'Amiri',serif;font-size:2.2rem;color:var(--gold);line-height:2;margin-bottom:.5rem}
+.quran-verse .ayah-ref{font-size:.8rem;color:var(--text-muted);letter-spacing:.05em;text-transform:uppercase}
+.quran-verse .ayah-trans{font-size:.95rem;color:var(--text-secondary);margin-top:.6rem;font-style:italic;line-height:1.7}
+.stats-row{display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;margin:2rem 0;text-align:center}
+.stat-item .stat-num{font-family:'Amiri',serif;font-size:2.6rem;font-weight:700;color:var(--gold);line-height:1.2}
+.stat-item .stat-label{font-size:.78rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em}
+.icon-plain{color:var(--gold);opacity:.7;font-weight:700;font-size:1rem}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<nav>
+  <div class="logo"><span style="font-size:1.5rem">﷽</span> Nur ul-Ilm</div>
+  <button class="nav-toggle" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+  <ul class="nav-links">
+    <li><a href="#hanafi" class="active">Medhhebi</a></li>
+    <li><a href="#athari">Akideja</a></li>
+    <li><a href="#fetva">Fetva</a></li>
+    <li><a href="#community">Komuniteti</a></li>
+    <li><a href="#audio">Audio</a></li>
+    <li><a href="#quotes">Thënie</a></li>
+    <li><a href="#scholars">Dijetarët</a></li>
+    <li><a href="#ranklist">Renditja</a></li>
+    <li><a href="#books">Libra</a></li>
+    <li><a href="#ideas">Ide</a></li>
+  </ul>
+  <button class="theme-toggle" onclick="toggleTheme()" aria-label="Ndrysho temën" title="Dritë / Errët">&#x2600;</button>
+  <button class="lang-toggle" onclick="toggleLang()" aria-label="Ndrysho gjuhën" title="Shqip / English">SQ</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="calligraphy-hero">لا إله إلا الله<span class="line2">محمد رسول الله</span></div>
+    <p class="subtitle"><span class="sq">Një udhëtim i qetë nëpër traditën e pasur të medhhebit Hanefi dhe akides Atharije — nga themelet e fikhut deri te dijetarët bashkëkohorë në Kosovë.</span><span class="en">A serene journey through the rich tradition of the Hanafi madhhab and Athari aqidah — from the foundations of fiqh to contemporary scholars in Kosovo.</span></p>
+    <div style="font-family:'Amiri',serif;font-size:2.6rem;color:var(--gold);margin-bottom:.3rem;animation:fadeInDown 1.4s .3s backwards;opacity:.7">نور العلم</div>
+<div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeInDown 1.4s .4s backwards">
+<a href="#hanafi" class="cta"><span class="sq">&#x25B8;  Zbulo më shumë</span><span class="en">&#x25B8;  Discover more</span></a>
+<a href="https://github.com/mujkublend-star/Xhemati-i-Emshirit" target="_blank" rel="noopener" class="cta" style="border-color:var(--text-muted);color:var(--text-muted)">&#x25C9;  GitHub Repo</a>
+</div>
+  </div>
+  <div class="scroll-indicator"><span class="sq">&#x25BC; Lëviz për të eksploruar &#x25BC;</span><span class="en">&#x25BC; Scroll to explore &#x25BC;</span></div>
+</section>
+
+<section style="padding:2rem 2rem 0"><div class="container"><div class="stats-row">
+  <div class="stat-item fade-up"><div class="stat-num">~30%</div><div class="stat-label"><span class="sq">e muslimanëve ndjekin këtë medhheb</span><span class="en">of Muslims follow this madhhab</span></div></div>
+  <div class="stat-item fade-up"><div class="stat-num">1300+</div><div class="stat-label"><span class="sq">vjet traditë e pandërprerë</span><span class="en">years of unbroken tradition</span></div></div>
+  <div class="stat-item fade-up"><div class="stat-num">6</div><div class="stat-label"><span class="sq">burime të jurisprudencës</span><span class="en">sources of jurisprudence</span></div></div>
+  <div class="stat-item fade-up"><div class="stat-num">∞</div><div class="stat-label"><span class="sq">dijetarë në zinxhirin e dijes</span><span class="en">scholars in the chain of knowledge</span></div></div>
+</div></div></section>
+
+<!-- ═══ QURAN VERSE ═══ -->
+<section class="alt" style="padding:3rem 2rem"><div class="container"><div class="quran-verse fade-up">
+  <div class="ayah">وَاعْتَصِمُوا بِحَبْلِ اللَّهِ جَمِيعًا وَلَا تَفَرَّقُوا</div>
+  <div class="ayah-trans">"Dhe kapuni fort të gjithë për litarin e Allahut dhe mos u përçani."</div>
+  <div class="ayah-ref">Surja Ali Imran, 3:103</div>
+</div></div></section>
+
+<!-- ═══ HANAFI MADHHAB ═══ -->
+<section id="hanafi"><div class="container">
+  <div class="section-title fade-up"><div class="arabic-flourish">الحنفية</div><h2>Medhhebi Hanefi</h2><div class="divider"></div><p>Shkolla më e vjetër, më liberale në metodologji dhe më e përhapura e jurisprudencës islame — një trashëgimi e gjallë prej mbi 13 shekujsh.</p></div>
+  <div class="grid2" style="margin-bottom:1.8rem">
+    <div class="glass-card fade-up">
+      <h3 style="color:var(--gold);margin-bottom:.8rem;font-family:'Amiri',serif;font-size:1.5rem">Çfarë është Medhhebi Hanefi?</h3>
+      <p>Medhhebi Hanefi është një nga katër shkollat kryesore të jurisprudencës islame (<em>fikhut</em>) në Islamin Synit, themeluar nga <strong>Imam Ebu Hanife Nu'man ibn Thabit</strong> (80–150 H). Ai u kodifikua dhe u sistemua nga dy nxënësit e tij kryesorë: <strong>Imam Ebu Jusuf Jakub</strong> (v. 182 H), i cili shërbeu si Kryegjykatës (<em>Kadi el-Kudat</em>) në perandorinë Abaside, dhe <strong>Imam Muhammed esh-Shejbani</strong> (v. 189 H), i cili shkroi veprat themelore të medhhebit që njihen si <em>"Dhahir er-Rivaje"</em>.</p>
+      <p style="margin-top:.8rem">Medhhebi Hanefi dallohet për <strong>përdorimin e gjërë e të disiplinuar të arsyes</strong> — duke përfshirë analogjinë (<em>kijas</em>), preferencën juridike (<em>istihsan</em>) dhe zakonin vendor (<em>urf</em>) — për të trajtuar çështje që nuk adresohen drejtpërdrejt në Kuran dhe Sunet. Kjo e bën atë fleksibël dhe të adaptueshëm në kohë dhe vende të ndryshme, pa e kompromentuar kurrë besnikërinë ndaj teksteve hyjnore.</p>
+      <p style="margin-top:.8rem">Sot rreth <strong>30% e muslimanëve në botë</strong> ndjekin këtë medhheb. Ai është dominant në Turqi, Ballkan (përfshirë Kosovën dhe Shqipërinë), Azinë Qendrore, nënkontinentin Indian (Indi, Pakistan, Bangladesh), Afganistan dhe pjesë të botës arabe si Iraku dhe Siria. Në trojet shqiptare, medhhebi Hanefi u përhap gjatë periudhës osmane dhe mbetet shkolla dominuese e fikhut deri në ditët tona.</p>
+    </div>
+    <div class="glass-card fade-up">
+      <h3 style="color:var(--gold);margin-bottom:.8rem;font-family:'Amiri',serif;font-size:1.5rem">Imam Ebu Hanife — Jeta dhe Trashëgimia</h3>
+      <p><strong>Ebu Hanife Nu'man ibn Thabit ibn Zuta</strong> lindi në vitin 80 H (699 M) në qytetin e Kufes në Irak, gjatë periudhës së Umajadëve. Ai ishte me prejardhje persiane dhe u rrit në një familje tregtarësh të devotshëm. Ebu Hanife i përkiste gjeneratës së <em>Tabi'inëve</em> — gjenerata që i pa sahabët e Profetit ﷺ. Sipas disa transmetimeve, ai arriti të takonte sahabët si Enes ibn Malik.</p>
+      <p style="margin-top:.6rem">Fillimisht i përkushtuar teologjisë (<em>kelamit</em>), ai e braktisi atë për t'iu dedikuar fikhut pas një këshille nga shejh Sha'bi. Studioi nën <strong>Hammad ibn Ebi Sulejman</strong> për 18 vjet, i cili e trashëgoi zinxhirin e dijes nga <strong>Ibrahim en-Nehai</strong>, <strong>Alkame</strong> dhe <strong>Abdullah ibn Mes'ud</strong> — një nga sahabët më të ditur. Ky zinxhir i fuqishëm e lidh medhhebin Hanefi direkt me shkollën e Kufes dhe me Abdullah ibn Mes'udin.</p>
+      <p style="margin-top:.6rem">Ebu Hanife ishte i njohur për <strong>devotshmërinë, integritetin dhe pavarësinë e tij</strong>. Ai refuzoi poste gjyqësore nga Kalifët Umajadë dhe Abasidë, gjë që e çoi në burgosje dhe tortura. Sipas shumicës së historianëve, ai vdiq në burg në vitin 150 H (767 M) në Bagdad. Varri i tij në Bagdad mbetet një vend i vizituar nga muslimanët. Për nder të tij, ai njihet si <strong>"el-Imam el-A'dham"</strong> — Imami më i Madh.</p>
+      <div style="margin-top:1rem"><span class="badge badge-gold">Tab'i</span> <span class="badge badge-hanafi" style="margin-left:.4rem">Themelues i Medhhebit</span></div>
+    </div>
+  </div>
+  <div class="subsection-label fade-up">Usul el-Fikh — Burimet e Jurisprudencës</div>
+  <div class="grid3" style="margin-bottom:1.8rem">
+    <div class="principle-card glass-card fade-up"><div class="p-order">Burimi i Parë</div><div class="p-icon icon-allah">ﷲ</div><h4>Kitabullah — Kurani</h4><p>Fjala e Allahut e shpallur Profetit Muhamed ﷺ gjatë 23 vjetëve — burimi absolut dhe i padiskutueshëm. Të gjitha burimet e tjera duhet të jenë në harmoni me Kuranin dhe asnjë nuk mund ta kundërshtojë atë.</p></div>
+    <div class="principle-card glass-card fade-up"><div class="p-order">Burimi i Dytë</div><div class="p-icon icon-rasul">ﷺ</div><h4>Sunet — Tradita Profetike</h4><p>Thëniet (<em>hadith</em>), veprimet dhe miratimet e heshtura të Profetit Muhamed ﷺ. Hanefitë pranojnë hadithet e transmetuara përmes zinxhirëve të besueshëm, por janë veçanërisht rigorozë në verifikimin e transmetimeve të njëjta (<em>ahad</em>).</p></div>
+    <div class="principle-card glass-card fade-up"><div class="p-order">Burimi i Tretë</div><div class="p-icon icon-ijma">&#x25C8;</div><h4>Ixhma — Konsensusi</h4><p>Pajtimi unanim i dijetarëve të një epoke mbi një çështje juridike. Hanefitë i japin peshë të veçantë konsensusit të sahabëve, duke e konsideruar atë dëshmi të pathyeshme (<em>kat'i</em>).</p></div>
+    <div class="principle-card glass-card fade-up"><div class="p-order">Burimi i Katërt</div><div class="p-icon icon-qiyas">&#x2696;</div><h4>Kijas — Analogjia</h4><p>Nxjerrja e rregullave për çështje të reja duke u mbështetur në raste ekzistuese që ndajnë të njëjtin shkak (<em>ila</em>). Hanefitë janë mjeshtër të kësaj shkence, duke përdorur analogjinë për të zgjidhur çështje komplekse të kohës.</p></div>
+    <div class="principle-card glass-card fade-up"><div class="p-order">Burimi i Pestë</div><div class="p-icon icon-istihsan">&#x25C7;</div><h4>Istihsan — Preferenca Juridike</h4><p>E veçanta e medhhebit Hanefi: kur analogjia e rreptë çon në një përfundim që bie ndesh me frymën e Sheriatit, dijetari zgjedh një rrugë më të favorshme dhe më të drejtë. Ky parim tregon fleksibilitetin dhe thellësinë e medhhebit.</p></div>
+    <div class="principle-card glass-card fade-up"><div class="p-order">Burimi i Gjashtë</div><div class="p-icon icon-urf">&#x2302;</div><h4>Urf — Zakoni Vendor</h4><p>Praktikat dhe zakonet e pranuara të një shoqërie, për sa kohë që nuk bien ndesh me Kuranin dhe Sunetin. Ky parim e lejon medhhebin të përshtatet në kultura dhe kohë të ndryshme duke ruajtur thelbin e Sheriatit.</p></div>
+  </div>
+  <div class="subsection-label fade-up">Evoluimi i Medhhebit Hanefi</div>
+  <div class="glass-card fade-up" style="margin-bottom:1.8rem"><div class="timeline">
+    <div class="timeline-item"><div class="year">80–150 H</div><h4>Imam Ebu Hanife</h4><p>Themelimi i medhhebit në Kufe. Vendosja e parimeve themelore të fikhut dhe një metodologjie rigoroze të nxjerrjes së ligjeve.</p></div>
+    <div class="timeline-item"><div class="year">150–189 H</div><h4>Ebu Jusuf &amp; Muhammed esh-Shejbani</h4><p>Kodifikimi i medhhebit. Shkrimi i veprave "Dhahir er-Rivaje" që formojnë bazën e fikhut Hanefi. Ebu Jusufi u bë Kryegjykatës i Perandorisë Abaside.</p></div>
+    <div class="timeline-item"><div class="year">300–400 H</div><h4>Periudha e Artë e Komentimeve</h4><p>Dijetarë si el-Kuduri (v. 428 H), et-Tahavi (v. 321 H) dhe es-Serahsi (v. 483 H) shkruajnë komentime dhe përmbledhje që bëhen tekstet standarde të medhhebit.</p></div>
+    <div class="timeline-item"><div class="year">500–700 H</div><h4>Periudha e Përpunimit</h4><p>el-Merginani shkruan "el-Hidaje" (v. 593 H), el-Mavsili shkruan "el-Ihtijar" (v. 683 H). Fikhu Hanefi arrin pjekurinë e tij të plotë.</p></div>
+    <div class="timeline-item"><div class="year">1200–1300 H</div><h4>Ibn Abidin dhe Periudha Osmane</h4><p>"Radd el-Muhtar" i Ibn Abidinit (v. 1252 H) bëhet referenca përfundimtare. Medhhebi Hanefi bëhet shkolla zyrtare e Perandorisë Osmane.</p></div>
+    <div class="timeline-item"><div class="year">Sot</div><h4>Ringjallja Selefite-Hanefite në Ballkan</h4><p>Dijetarët Hanefi-Selefi në Kosovë dhe trojet shqiptare ringjallin traditën e pastër Hanefi të kombinuar me akiden Atharije.</p></div>
+  </div></div>
+
+  <div class="subsection-label fade-up">Akideja e Imam Ebu Hanifes — Ku është Allahu?</div>
+  <div class="glass-card fade-up" style="margin-bottom:1.8rem">
+    <p style="font-size:.95rem;color:var(--text)">Një nga pyetjet më të rëndësishme në akide është: <strong style="color:var(--gold)">Ku është Allahu?</strong> Imam Ebu Hanife, themeluesi i medhhebit Hanefi, ishte jashtëzakonisht i qartë në këtë çështje dhe përgjigjet e tij janë dokumentuar në veprat e tij dhe të nxënësve të tij.</p>
+    <div style="display:flex;flex-direction:column;gap:1rem;margin-top:1.2rem">
+      <div style="padding:1rem;background:var(--badge-bg);border-radius:.8rem;border-left:3px solid var(--gold)">
+        <strong style="color:var(--gold);font-family:'Amiri',serif;font-size:1.1rem">Thënia e Parë:</strong>
+        <p style="margin-top:.3rem">Imam Ebu Hanife ka thënë: <em>"Kush thotë: 'Unë nuk e di nëse Zoti im është në qiell apo në tokë', ai ka bërë kufr (mosbesim), sepse Allahu thotë: <strong>er-Rrahmanu 'ala el-Arshi isteva</strong> (I Gjithëmëshirshmi u ngrit mbi Arsh). Dhe Arshi i Tij është mbi shtatë qiejt."</em></p>
+        <p style="font-size:.78rem;color:var(--text-muted);margin-top:.3rem">— Transmetuar nga Ebul-Kasim el-Lalikai në "Sherh Usul I'tikad Ehli Sunneh", dhe nga el-Bejheki në "el-Esma ve es-Sifat"</p>
+      </div>
+      <div style="padding:1rem;background:var(--badge-bg);border-radius:.8rem;border-left:3px solid var(--gold)">
+        <strong style="color:var(--gold);font-family:'Amiri',serif;font-size:1.1rem">Thënia e Dytë:</strong>
+        <p style="margin-top:.3rem">Kur një grua e pyeti Imam Ebu Hanifen: <em>"Ku është Zoti yt të cilin ti e adhuron?"</em>, ai u përgjigj: <em>"Allahu i Lartësuar është në qiell (fi es-semâ), jo në tokë."</em> Një burrë e pyeti: "Çfarë thua për ajetin: <strong>'Dhe Ai është me ju kudo që të jeni'</strong> (el-Hadid, 57:4)?" Ebu Hanife u përgjigj: <em>"Kjo është sikur të shkruash një letër: 'Unë jam me ty' — edhe pse ti je larg tij. Kuptimi është se Allahu është me ne me Dijen e Tij."</em></p>
+        <p style="font-size:.78rem;color:var(--text-muted);margin-top:.3rem">— Transmetuar nga Ibn Ebi el-Izz el-Hanefi në "Sherh el-Akide et-Tahavijje"</p>
+      </div>
+      <div style="padding:1rem;background:var(--badge-bg);border-radius:.8rem;border-left:3px solid var(--gold)">
+        <strong style="color:var(--gold);font-family:'Amiri',serif;font-size:1.1rem">Nga "el-Fikh el-Ekber":</strong>
+        <p style="margin-top:.3rem">Në veprën e tij themelore mbi akiden, Imam Ebu Hanife shkruan: <em>"Allahu ka Dorë, Fytyrë dhe Vete (Nefs), ashtu siç i ka përmendur në Kuran. Çdo gjë që Allahu e ka përmendur në Kuran në lidhje me Fytyrën, Dorën dhe Veten, këto janë Cilësi të Tij pa pyetur se si (bila kejf). Nuk duhet thënë se Dora e Tij është Fuqia e Tij ose Mirësia e Tij, sepse kjo është anulim i cilësisë (ta'til)."</em></p>
+        <p style="font-size:.78rem;color:var(--text-muted);margin-top:.3rem">— "el-Fikh el-Ekber", Imam Ebu Hanife</p>
+      </div>
+    </div>
+    <p style="margin-top:1.2rem;font-size:.88rem;color:var(--text-secondary)">Këto thënie të Imam Ebu Hanifes dëshmojnë qartë se <strong style="color:var(--gold)">akideja e tij ishte Atharije e pastër</strong> — ai e pohoi që Allahu është mbi Arshin e Tij, mbi qiejt, pa pyetur "si" dhe pa bërë krahasime me krijesat. Kjo është pikërisht rruga e Selefëve dhe e dijetarëve Hanefi-Selefi në Kosovë. Prandaj, të jesh Hanefi në fikh dhe Athari në akide nuk është kontradiktë — përkundrazi, kjo ishte rruga e vetë Imam Ebu Hanifes.</p>
+  </div>
+</div></section>
+
+<!-- ═══ QUOTE BANNER 1 ═══ -->
+<section id="quotes" class="alt" style="padding:3rem 2rem"><div class="container"><div class="quote-banner fade-up">
+  <div class="quote-mark">"</div>
+  <blockquote><span class="arabic">إذا صح الحديث فهو مذهبي</span><br><span class="trans">"Kur një hadith është i saktë (sahih), ai është medhhebi im."</span></blockquote>
+  <div class="attribution">Imam Ebu Hanife <span>(v. 150 H)</span></div>
+</div></div></section>
+
+<!-- ═══ ATHARI AQIDAH ═══ -->
+<section id="athari"><div class="container">
+  <div class="section-title fade-up"><div class="arabic-flourish">الأثرية</div><h2>Akideja Selefije / Atharije</h2><div class="divider"></div><p>Rruga e pastër e gjeneratave të hershme — të besosh në Allahun dhe cilësitë e Tij ashtu siç erdhën në Kuran dhe Sunet, pa shtrembërime, pa pyetur "si" dhe pa krahasime me krijesat.</p></div>
+  <div class="calligraphy-banner">العقيدة الأثرية  ·  عقيدة السلف الصالح</div>
+  <div class="grid2" style="margin-bottom:1.8rem">
+    <div class="glass-card fade-up">
+      <h3 style="color:var(--gold);margin-bottom:.8rem;font-family:'Amiri',serif;font-size:1.5rem">Çfarë është Akideja Atharije?</h3>
+      <p>Akideja Atharije (ose Selefije) është metodologjia e besimit që i përmbahet kuptimit të <strong>Selef es-Salih</strong> — gjeneratat më të mira të këtij umeti: sahabët, tabi'inët dhe pasuesit e tyre. Emri "Atharije" vjen nga fjala arabe <em>"ether"</em> (gjurmë, traditë), duke treguar se kjo shkollë mbështetet në tekstet e transmetuara — Kuranin dhe hadithet — pa ndërhyrjen e filozofisë greke apo spekulimit racional (<em>kelam</em>).</p>
+      <p style="margin-top:.8rem">Në thelb, akideja Atharije pohon se <strong>Allahu përshkruhet ashtu siç e ka përshkruar Veten dhe siç e ka përshkruar i Dërguari i Tij ﷺ</strong>. Cilësitë e Allahut — si Dija, Fuqia, Dëgjimi, Shikimi, Fytyra, Duart, Ngjitja mbi Arsh — pranohen sipas kuptimit të tyre të dukshëm (<em>dhahir</em>) në gjuhën arabe, duke ia deleguar mënyrën (<em>tejfid el-kejf</em>) Allahut. Nuk bëhet as mohim (<em>ta'til</em>), as krahasim me krijesat (<em>teshbih</em>), as interpretim alegorik (<em>ta'wil</em>).</p>
+      <p style="margin-top:.8rem">Kjo është rruga e <strong>Imam Ebu Hanifes</strong>, siç shihet në veprën e tij "el-Fikh el-Ekber", ku ai pohon cilësitë e Allahut pa pyetur "si". Dijetari i madh Hanefi <strong>Imam et-Tahavi</strong> (v. 321 H) përmblodhi këtë besim në "el-Akide et-Tahavijje", e cila është pranuar unanimisht nga Ehli Suneti dhe është thelbësisht Atharije. Pra, nuk ka kontradiktë midis të qenit Hanefi në fikh dhe Athari në akide — kjo ka qenë rruga e shumicës së dijetarëve të hershëm Hanefi.</p>
+      <div style="margin-top:1rem"><span class="badge badge-hanafi">Hanefi në Fikh</span> <span class="badge badge-athari" style="margin-left:.4rem">Athari në Akide</span></div>
+    </div>
+    <div class="glass-card fade-up">
+      <h3 style="color:var(--gold);margin-bottom:.8rem;font-family:'Amiri',serif;font-size:1.5rem">Parimet Themelore të Akides Atharije</h3>
+      <div style="display:flex;flex-direction:column;gap:1rem;margin-top:.5rem">
+        <div style="padding:.8rem 0;border-bottom:1px solid var(--border)"><strong style="color:var(--gold)">1. Tevhid — Njëshmëria e Allahut</strong><br><span style="font-size:.85rem;color:var(--text-secondary)">Allahu është Një në Qenien, Zotërimin dhe të Drejtën për t'u Adhuruar. Asnjë nuk meriton adhurim përveç Tij. Ky është thelbi i Islamit dhe mesazhi i çdo profeti.</span></div>
+        <div style="padding:.8rem 0;border-bottom:1px solid var(--border)"><strong style="color:var(--gold)">2. Pranimi i Cilësive të Allahut</strong><br><span style="font-size:.85rem;color:var(--text-secondary)">Cilësitë e Allahut pranohen ashtu siç kanë ardhur — pa shtrembërim (<em>tahrif</em>), mohim (<em>ta'til</em>), pyetje mbi mënyrën (<em>tejkif</em>) dhe krahasim me krijesat (<em>temsil</em>).</span></div>
+        <div style="padding:.8rem 0;border-bottom:1px solid var(--border)"><strong style="color:var(--gold)">3. Besimi në Kader (Paracaktimin)</strong><br><span style="font-size:.85rem;color:var(--text-secondary)">Allahu ka paracaktuar çdo gjë para krijimit. E mira dhe e keqja ndodhin me Vullnetin e Tij, por Allahu nuk urdhëron të keqen dhe njeriu ka vullnet të lirë për veprimet e tij.</span></div>
+        <div style="padding:.8rem 0;border-bottom:1px solid var(--border)"><strong style="color:var(--gold)">4. Imani — Besimi i Vërtetë</strong><br><span style="font-size:.85rem;color:var(--text-secondary)">Imani përfshin besimin në zemër, fjalën me gojë dhe veprat me gjymtyrë. Ai shtohet me bindje dhe pakësohet me gjynahe.</span></div>
+        <div style="padding:.8rem 0;border-bottom:1px solid var(--border)"><strong style="color:var(--gold)">5. Besimi në Ditën e Fundit</strong><br><span style="font-size:.85rem;color:var(--text-secondary)">Ringjallja, Llogaria, Peshorja, Xheneti dhe Xhehenemi janë të vërteta. Allahu do t'i shpërblejë besimtarët dhe do t'i ndëshkojë jobesimtarët.</span></div>
+        <div style="padding:.8rem 0"><strong style="color:var(--gold)">6. Sahabet dhe Ehli Bejti</strong><br><span style="font-size:.85rem;color:var(--text-secondary)">Të gjithë sahabët e Profetit ﷺ respektohen dhe dashurohen. Nuk lejohet sharja apo nënçmimi i asnjërit prej tyre. Ehli Bejti (familja e Profetit) nderohet veçanërisht.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="subsection-label fade-up">Dijetarët Më të Mëdhenj të Akides Atharije</div>
+  <div class="grid3">
+    <div class="scholar-card fade-up"><div class="icon"><span class="icon-shape icon-pillar"></span></div><h4>Imam Ahmed ibn Hanbel</h4><div class="era">v. 241 H / 855 M</div><p>Imami i Ehli Sunetit që qëndroi i patundur përballë sprovës së "krijimit të Kuranit". Autor i "Usul es-Sunneh" dhe "er-Redd 'ala el-Xhehmijje".</p></div>
+    <div class="scholar-card fade-up"><div class="icon"><span class="icon-shape icon-book"></span></div><h4>Imam Ebu Xhafer et-Tahavi</h4><div class="era">v. 321 H / 933 M</div><p>Dijetar i madh Hanefi nga Egjipti. Autori i "el-Akide et-Tahavijje" — përmbledhja më e rëndësishme e besimit të Ehli Sunetit, e pranuar nga të gjithë.</p></div>
+    <div class="scholar-card fade-up"><div class="icon"><span class="icon-shape icon-star"></span></div><h4>Shejh el-Islam Ibn Tejmije</h4><div class="era">v. 728 H / 1328 M</div><p>Rigjallëruesi i madh i akides Selefije. Autor i "el-Akide el-Vasitijje", "el-Hamevijje", "et-Tedmurijje" dhe qindra veprave të tjera.</p></div>
+    <div class="scholar-card fade-up"><div class="icon"><span class="icon-shape icon-books"></span></div><h4>Imam Ibn Kajjim el-Xhevzijje</h4><div class="era">v. 751 H / 1350 M</div><p>Nxënësi më i shquar i Ibn Tejmijes. Autor i "Medarixhes-Salikin", "el-Kafijet esh-Shafije" dhe "I'lam el-Muvaki'in".</p></div>
+    <div class="scholar-card fade-up"><div class="icon"><span class="icon-shape icon-kaaba"></span></div><h4>Imam Muhammed ibn Abdul-Vehhabi</h4><div class="era">v. 1206 H / 1792 M</div><p>Përtëritësi i tevhidit në Gadishullin Arabik. Autor i "Kitab et-Tevhid", "Thelathat el-Usul" dhe "Keshf esh-Shubuhat".</p></div>
+    <div class="scholar-card fade-up"><div class="icon"><span class="icon-shape icon-cap"></span></div><h4>Shejh Abdul-Aziz ibn Baz</h4><div class="era">v. 1420 H / 1999 M</div><p>Myftiu i Madh i Arabisë Saudite. Dijetar enciklopedik që shpjegoi librat e akides për breza të tërë studentësh.</p></div>
+    <div class="scholar-card fade-up"><div class="icon"><span class="icon-shape icon-book"></span></div><h4>Shejh Muhammed ibn el-Uthejmin</h4><div class="era">v. 1421 H / 2001 M</div><p>Autor i shpjegimeve madhore: Sherh "el-Akide el-Vasitijje", "Lum'at el-I'tikad", "el-Usul min Ilm el-Usul" dhe shumë të tjera.</p></div>
+    <div class="scholar-card fade-up"><div class="icon"><span class="icon-shape icon-mosque"></span></div><h4>Shejh Muhammed Nasiruddin el-Albani</h4><div class="era">v. 1420 H / 1999 M</div><p>Muhadithi i shekullit XX, me origjinë shqiptare. Revolucionarizoi shkencën e hadithit dhe ringjalli thirrjen Selefite në mbarë botën.</p></div>
+    <div class="scholar-card fade-up"><div class="icon"><span class="icon-shape icon-scale"></span></div><h4>Ibn Ebi el-Izz el-Hanefi</h4><div class="era">v. 792 H / 1390 M</div><p>Dijetar i madh Hanefi nga Damasku. Shkroi shpjegimin më autoritativ të "el-Akide et-Tahavijje" — dëshmi e harmonisë Hanefi-Athari.</p></div>
+    <div class="scholar-card fade-up"><div class="icon"><span class="icon-shape icon-book"></span></div><h4>Sadullah Bajrami</h4><div class="era">1975 – sot · Kosovë</div><p>Dijetar dhe thirrës i njohur në Kosovë, i përkushtuar në përhapjen e akides Atharije dhe pastërtisë së tevhidit. Ligjërues i rregullt në xhami dhe në platforma online. I njohur për sqarimin e qartë të çështjeve të akides dhe për angazhimin e tij në edukimin e të rinjve në rrugën e Selefëve.</p></div>
+    <div class="scholar-card fade-up"><div class="icon"><span class="icon-shape icon-star"></span></div><h4>Bajram Beluli</h4><div class="era">1978 – sot · Kosovë</div><p>Thirrës dhe ligjërues i devotshëm në rrugën e Selefëve. I njohur për theksin e tij në pastërtinë e akides dhe refuzimin e bidateve. Ka kontribuar në përhapjen e mësimeve të Ehli Sunetit nëpër xhamitë e Kosovës përmes ligjëratave dhe hytbeve të tij të rregullta.</p></div>
+    <div class="scholar-card fade-up"><div class="icon"><span class="icon-shape icon-kaaba"></span></div><h4>Ismail Bardhoshi</h4><div class="era">1980 – sot · Shqipëri / Kosovë</div><p>Dijetar dhe thirrës i njohur në trojet shqiptare. I përkushtuar në thirrjen në tevhid dhe sunet sipas kuptimit të Selefëve të hershëm. Ka mbajtur ligjërata të shumta në Shqipëri dhe Kosovë mbi akiden Atharije, duke sqaruar devijimet bashkëkohore dhe duke thirrur në pastërtinë e besimit.</p></div>
+  </div>
+</div></section>
+
+<!-- ═══ QUOTE BANNER 2 ═══ -->
+<section class="alt" style="padding:3rem 2rem"><div class="container"><div class="quote-banner fade-up">
+  <div class="quote-mark">"</div>
+  <blockquote><span class="arabic">من طلب العلم لله فهو أفضل الجهاد</span><br><span class="trans">"Kush kërkon diturinë për hir të Allahut, kjo është xhihadi më i mirë."</span></blockquote>
+  <div class="attribution">Shejh el-Islam Ibn Tejmije <span>(v. 728 H)</span></div>
+</div></div></section>
+
+<!-- ═══ KOSOVO SCHOLARS ═══ -->
+<section id="scholars"><div class="container">
+  <div class="section-title fade-up"><div class="arabic-flourish">كوسوفا</div><h2>Dijetarët Hanefi-Selefi në Kosovë</h2><div class="divider"></div><p>Trashëgimia e gjallë e dijetarëve që kombinojnë fikhun Hanefi me akiden Atharije në trojet shqiptare, duke vazhduar zinxhirin e dijes që nga Selefët e parë.</p></div>
+  <div class="grid3" style="margin-bottom:2rem">
+    <div class="scholar-card fade-up"><div class="icon"><span class="icon-shape icon-mosque"></span></div><h4>Shejh Mustafë Bajrami</h4><div class="era">1955 – sot · Prishtinë</div><p>Figura më me ndikim në ringjalljen islame selefite në Kosovë. Imam dhe ligjërues i shquar, i njohur për thirrjen e palëkundur në tevhid dhe sunet. Themelues i Xhematit "Emshiri" në Prishtinë, një nga qendrat kryesore të thirrjes selefite-hanefite në Ballkan. Ka edukuar qindra të rinj dhe ka përhapur akiden Atharije përmes ligjëratave të tij sistematike.</p></div>
+    <div class="scholar-card fade-up"><div class="icon"><span class="icon-shape icon-book"></span></div><h4>Shejh Ekrem Avdiu</h4><div class="era">1968 – sot · Prishtinë</div><p>Dijetar dhe pedagog i shquar, i diplomuar në Universitetin Islamik të Medinës. Ka përkthyer dhe shpjeguar vepra të shumta të akides dhe fikhut në gjuhën shqipe, duke përfshirë "Kitab et-Tevhid" dhe "el-Usul eth-Thelathe". Ndër zërat më autoritativë dhe më të qartë të Selefizmit Hanefi në Kosovë. I njohur për qasjen e tij të thellë akademike dhe përkushtimin ndaj mësimdhënies sistematike.</p></div>
+    <div class="scholar-card fade-up"><div class="icon"><span class="icon-shape icon-kaaba"></span></div><h4>Shejh Idriz Bilalli</h4><div class="era">1969 – sot · Preshevë / Kosovë</div><p>Imam dhe ligjërues me ndikim të madh në rajonin e Preshevës dhe në gjithë Kosovën. I njohur për theksin e veçantë në tevhid dhe pastërtinë e akides, duke u mbështetur në bazat e forta të fikhut Hanefi. Ka kontribuar në edukimin e gjeneratave të reja përmes hytbeve, ligjëratave dhe takimeve të rregullta.</p></div>
+    <div class="scholar-card fade-up"><div class="icon"><span class="icon-shape icon-books"></span></div><h4>Shejh Fadil Hasani</h4><div class="era">1970 – sot · Kosovë</div><p>Ligjërues dhe thirrës i palodhur në rrugën e Selefëve. Njohës i thellë i hadithit dhe fikhut Hanefi. Ka mbajtur ligjërata të shumta anembanë Kosovës mbi pastërtinë e akides, rëndësinë e sunetit dhe rreziqet e bidateve. I njohur për stilin e tij të qartë dhe të drejtpërdrejtë.</p></div>
+    <div class="scholar-card fade-up"><div class="icon"><span class="icon-shape icon-star"></span></div><h4>Shejh Xhemaludin Shehu</h4><div class="era">1972 – sot · Gjilan</div><p>Dijetar dhe mësues i respektuar në rajonin e Gjilanit. Përfaqëson urën e rëndësishme mes traditës klasike Hanefi dhe metodologjisë së pastër Atharije në mësimdhënien e tij. Ka përkthyer dhe shpjeguar tekste të fikhut për studentët shqiptarë.</p></div>
+    <div class="scholar-card fade-up"><div class="icon"><span class="icon-shape icon-cap"></span></div><h4>Shejh Ilir Aliu</h4><div class="era">1978 – sot · Kosovë</div><p>Imam dhe thirrës i gjeneratës së re. I diplomuar në studime islame dhe i përkushtuar në përhapjen e akides së pastër dhe fikhut Hanefi përmes rrjeteve sociale, platformave online dhe ligjëratave publike. Përfaqëson brezin e ri të thirrësve në Kosovë.</p></div>
+    <div class="scholar-card fade-up"><div class="icon"><span class="icon-shape icon-mic"></span></div><h4>Shefqet Krasniqi</h4><div class="era">1966 – sot · Prishtinë</div><p>Një nga ligjëruesit më të njohur dhe më të dashur në trojet shqiptare. Imam në Xhaminë e Madhe të Prishtinës dhe profesor në Fakultetin e Studimeve Islame. I njohur për stilin e tij të veçantë e depërtues, ka mbajtur mijëra ligjërata mbi akiden, fikhun Hanefi dhe çështje bashkëkohore. Një zë autoritativ që kombinon traditën Hanefi me thirrjen në pastërtinë e besimit.</p></div>
+    <div class="scholar-card fade-up"><div class="icon"><span class="icon-shape icon-antenna"></span></div><h4>Enis Rama</h4><div class="era">1985 – sot · Kosovë</div><p>Thirrës dhe ligjërues i shquar i gjeneratës së re. I njohur për prezantimin e qartë dhe bashkëkohor të mësimeve islame përmes platformave online dhe rrjeteve sociale. Fokusohet në thjeshtësimin e akides Atharije dhe fikhut Hanefi për të rinjtë, duke e bërë diturinë islame të kapshme për brezin e ri në Kosovë dhe diasporë.</p></div>
+  </div>
+</div></section>
+
+<!-- ═══ FATWA SECTION ═══ -->
+<section id="fetva" class="alt"><div class="container">
+  <div class="section-title fade-up"><div class="arabic-flourish">فتاوى</div><h2>Fetva të Dijetarëve</h2><div class="divider"></div><p>Përgjigje të dijetarëve Hanefi-Selefi në Kosovë mbi çështje të rëndësishme të fesë, fikhut dhe akides.</p></div>
+  <div class="grid2">
+    <div class="glass-card fade-up">
+      <div style="font-family:'Amiri',serif;font-size:1.8rem;color:var(--gold);margin-bottom:.6rem;opacity:.6">السؤال</div>
+      <p style="font-size:.9rem;color:var(--text);font-weight:600">A lejohet ndjekja e një medhhebi të caktuar (si ai Hanefi) dhe a është kjo në kundërshtim me ndjekjen e Kuranit dhe Sunetit?</p>
+      <div style="font-family:'Amiri',serif;font-size:1.8rem;color:var(--gold);margin:1rem 0 .6rem;opacity:.6">الجواب</div>
+      <p style="font-size:.87rem;color:var(--text-secondary)">Ndjekja e një medhhebi është e lejuar dhe e rekomanduar për ata që nuk kanë aftësinë për të nxjerrë rregulla direkt nga Kurani dhe Suneti. Medhhebi Hanefi është një mjet për të kuptuar Sheriatin, jo një zëvendësim i tij. Megjithatë, nëse një hadith autentik (sahih) vërtetohet dhe bie ndesh me mendimin e medhhebit, atëherë muslimani duhet të ndjekë hadithin, ashtu siç ka thënë vetë Imam Ebu Hanife: <em>"Nëse një hadith është i saktë, ai është medhhebi im."</em> Kjo është rruga e Selefëve dhe e dijetarëve Hanefi-Selefi.</p>
+      <div style="font-size:.78rem;color:var(--gold);margin-top:.8rem;font-weight:600">— Shejh Mustafë Bajrami &amp; Shejh Ekrem Avdiu</div>
+    </div>
+    <div class="glass-card fade-up">
+      <div style="font-family:'Amiri',serif;font-size:1.8rem;color:var(--gold);margin-bottom:.6rem;opacity:.6">السؤال</div>
+      <p style="font-size:.9rem;color:var(--text);font-weight:600">Cili është qëndrimi i saktë ndaj festimit të Mevludit (ditëlindjes së Profetit ﷺ)?</p>
+      <div style="font-family:'Amiri',serif;font-size:1.8rem;color:var(--gold);margin:1rem 0 .6rem;opacity:.6">الجواب</div>
+      <p style="font-size:.87rem;color:var(--text-secondary)">Festimi i Mevludit në formën që praktikohet sot — me data të caktuara, tubime të posaçme dhe recitime të veçanta — nuk ka bazë në Kuran dhe Sunet. As Profeti ﷺ, as sahabët dhe as tabi'inët nuk e kanë festuar ditëlindjen e Profetit ﷺ. Dashuria për Profetin ﷺ tregohet duke ndjekur Sunetin e tij çdo ditë, jo duke veçuar një natë të vitit. Kjo është çështje e bidatit (risisë në fe) dhe duhet shmangur. Megjithatë, përkujtimi i jetës së Profetit ﷺ dhe studimi i sires së tij është i lejuar dhe i rekomanduar në çdo kohë, pa e lidhur me një datë specifike.</p>
+      <div style="font-size:.78rem;color:var(--gold);margin-top:.8rem;font-weight:600">— Shejh Idriz Bilalli &amp; Shejh Fadil Hasani</div>
+    </div>
+    <div class="glass-card fade-up">
+      <div style="font-family:'Amiri',serif;font-size:1.8rem;color:var(--gold);margin-bottom:.6rem;opacity:.6">السؤال</div>
+      <p style="font-size:.9rem;color:var(--text);font-weight:600">A lejohet të kërkosh ndihmë nga të vdekurit (istigathe) ose të bësh tevesul përmes tyre?</p>
+      <div style="font-family:'Amiri',serif;font-size:1.8rem;color:var(--gold);margin:1rem 0 .6rem;opacity:.6">الجواب</div>
+      <p style="font-size:.87rem;color:var(--text-secondary)">Të kërkosh ndihmë nga të vdekurit, qofshin ata profetë, evlija apo dijetarë, është e ndaluar dhe bie në kundërshtim me tevhidin. Vetëm Allahu i Plotfuqishëm dëgjon lutjet dhe ka fuqi të përgjigjet. Sa i përket tevesulit (ndërmjetësimit), tevesuli i lejuar është: (1) përmes emrave dhe cilësive të Allahut, (2) përmes veprave të mira që ke bërë vetë, dhe (3) përmes lutjes së një njeriu të gjallë e të devotshëm. Tevesuli përmes personit të të vdekurit — si të thuash "O Allah, të lutem për hir të Profetit" — është i palejuar sipas shumicës së dijetarëve Hanefi dhe nuk ka bazë në Sunetin autentik.</p>
+      <div style="font-size:.78rem;color:var(--gold);margin-top:.8rem;font-weight:600">— Shejh Ekrem Avdiu &amp; Shejh Xhemaludin Shehu</div>
+    </div>
+    <div class="glass-card fade-up">
+      <div style="font-family:'Amiri',serif;font-size:1.8rem;color:var(--gold);margin-bottom:.6rem;opacity:.6">السؤال</div>
+      <p style="font-size:.9rem;color:var(--text);font-weight:600">A është e obligueshme mësimi i akides dhe a mjafton të jesh musliman pa e studiuar atë?</p>
+      <div style="font-family:'Amiri',serif;font-size:1.8rem;color:var(--gold);margin:1rem 0 .6rem;opacity:.6">الجواب</div>
+      <p style="font-size:.87rem;color:var(--text-secondary)">Mësimi i akides së saktë është obligim për çdo musliman. Nuk mjafton të thuash "Unë jam musliman" pa e ditur se në çfarë beson. Allahu i Lartësuar thotë: <strong>"Dije se nuk ka të adhuruar tjetër me të drejtë përveç Allahut"</strong> (Muhamed, 47:19), duke filluar me fjalën "dije" — që tregon se dituria paraprin veprën. Çdo musliman duhet të mësojë të paktën themelet e akides: tevhidin, cilësitë e Allahut, kuptimin e imanit dhe atë që e prish atë. Dijetarët tanë në Kosovë rekomandojnë fillimin me librat "Thelathat el-Usul" dhe "Kitab et-Tevhid" për çdo fillestar.</p>
+      <div style="font-size:.78rem;color:var(--gold);margin-top:.8rem;font-weight:600">— Shefqet Krasniqi &amp; Enis Rama</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ═══ QUOTE BANNER 3 ═══ -->
+<section class="alt" style="padding:3rem 2rem"><div class="container"><div class="quote-banner fade-up">
+  <div class="quote-mark">"</div>
+  <blockquote><span class="arabic">العلم قال الله قال رسوله  ·  قال الصحابة ليس بالتمويه</span><br><span class="trans">"Dituria është: Tha Allahu, tha i Dërguari i Tij, thanë sahabët — dhe jo mashtrim."</span></blockquote>
+  <div class="attribution">Imam el-Evza'i <span>(v. 157 H)</span></div>
+</div></div></section>
+
+<!-- ═══ RANKLIST ═══ -->
+<section id="ranklist"><div class="container">
+  <div class="section-title fade-up"><div class="arabic-flourish">الترتيب</div><h2>Renditja e Dijetarëve Hanefi-Selefi në Kosovë</h2><div class="divider"></div><p>Bazuar në kontributin, ndikimin, veprimtarinë dhe shtrirjen e thirrjes së tyre në përhapjen e fikhut Hanefi dhe akides Atharije në Kosovë dhe trojet shqiptare.</p></div>
+  <div class="glass-card fade-up" style="padding:0;overflow:hidden"><div class="ranktable-wrapper"><table class="ranktable"><thead>
+    <tr><th>#</th><th>Emri</th><th>Specializimi</th><th>Kontributi Kryesor</th><th style="text-align:center">Ndikimi</th></tr>
+  </thead><tbody>
+    <tr><td><span class="rank-badge rank-1">1</span></td><td style="color:var(--text);font-weight:600">Dr. Shefqet Krasniqi</td><td>Akide, Fikh Hanefi, Tefsir, Da'wa</td><td>Imam në Xhaminë e Madhe të Prishtinës, 135K+ abonentë në YouTube, 4400+ ligjërata, tefsir i plotë i Kuranit, shpjegim i Akide Tahavijes, Haditheve të Buhariut dhe fikhut Hanefi</td><td style="text-align:center;color:var(--gold)">★★★★★</td></tr>
+    <tr><td><span class="rank-badge rank-2">2</span></td><td style="color:var(--text);font-weight:600">Shejh Mustafë Bajrami</td><td>Akide, Fikh, Da'wa</td><td>Themelimi i Xhematit Emshir, edukimi i qindra të rinjve në akiden Atharije, thirrje e palëkundur për dekada</td><td style="text-align:center;color:var(--gold)">★★★★★</td></tr>
+    <tr><td><span class="rank-badge rank-3">3</span></td><td style="color:var(--text);font-weight:600">Enis Rama</td><td>Da'wa, Media, Edukim, Akide</td><td>Thirrje masive bashkëkohore përmes platformave online, thjeshtësimi i akides për të rinjtë dhe diasporën, ndikim i jashtëzakonshëm në rrjetet sociale</td><td style="text-align:center;color:var(--gold)">★★★★★</td></tr>
+    <tr><td><span class="rank-badge rank-def">4</span></td><td style="color:var(--text);font-weight:600">Shejh Ekrem Avdiu</td><td>Akide, Hadith, Përkthim</td><td>Përkthime të veprave të Selefëve, ligjërata sistematike, përfaqësim i fuqishëm intelektual i Selefizmit Hanefi</td><td style="text-align:center;color:var(--gold)">★★★★★</td></tr>
+    <tr><td><span class="rank-badge rank-def">5</span></td><td style="color:var(--text);font-weight:600">Shejh Idriz Bilalli</td><td>Tevhid, Sunet, Fikh</td><td>Thirrje në tevhid në Luginën e Preshevës dhe gjithë Kosovën, ndikim i gjerë rajonal</td><td style="text-align:center;color:var(--gold)">★★★★☆</td></tr>
+    <tr><td><span class="rank-badge rank-def">6</span></td><td style="color:var(--text);font-weight:600">Shejh Fadil Hasani</td><td>Hadith, Da'wa</td><td>Ligjërata publike të shumta në gjithë Kosovën, edukimi i rinisë në akiden e pastër</td><td style="text-align:center;color:var(--gold)">★★★★☆</td></tr>
+    <tr><td><span class="rank-badge rank-def">7</span></td><td style="color:var(--text);font-weight:600">Shejh Xhemaludin Shehu</td><td>Fikh Hanefi, Akide</td><td>Mësimdhënia tradicionale dhe thirrja selefite në rajonin e Gjilanit, përkthime të teksteve të fikhut</td><td style="text-align:center;color:var(--gold)">★★★☆☆</td></tr>
+    <tr><td><span class="rank-badge rank-def">8</span></td><td style="color:var(--text);font-weight:600">Shejh Ilir Aliu</td><td>Da'wa, Media</td><td>Thirrje përmes mediave sociale dhe platformave online, arritje te brezi i ri</td><td style="text-align:center;color:var(--gold)">★★★☆☆</td></tr>
+    <tr><td><span class="rank-badge rank-def">9</span></td><td style="color:var(--text);font-weight:600">Hoxhë Irfan Salihu</td><td>Akide, Edukim</td><td>Ligjërata dhe organizimi i kurseve islame për të rinjtë, mësimdhënie e strukturuar</td><td style="text-align:center;color:var(--gold)">★★★☆☆</td></tr>
+    <tr><td><span class="rank-badge rank-def">10</span></td><td style="color:var(--text);font-weight:600">Shejh Mexhid Yvejsi</td><td>Fikh, Kritikë e Bidateve</td><td>Përpjekje për pastrimin e traditës nga praktikat e devijuara, theks në sunet</td><td style="text-align:center;color:var(--gold)">★★☆☆☆</td></tr>
+  </tbody></table></div></div>
+</div></section>
+
+<!-- ═══ QUOTE BANNER 4 ═══ -->
+<section class="alt" style="padding:3rem 2rem"><div class="container"><div class="quote-banner fade-up">
+  <div class="quote-mark">"</div>
+  <blockquote><span class="arabic">من عمل بما علم أورثه الله علم ما لم يعلم</span><br><span class="trans">"Kush vepron sipas asaj që di, Allahu do t'i trashëgojë atij diturinë e asaj që nuk e di."</span></blockquote>
+  <div class="attribution">Imam el-Albani <span>(v. 1420 H)</span></div>
+</div></div></section>
+
+<!-- ═══ HADITH BANNER ═══ -->
+<section style="padding:3rem 2rem"><div class="container"><div class="quote-banner fade-up">
+  <div class="quote-mark">"</div>
+  <blockquote><span class="arabic">مَنْ يُرِدِ اللَّهُ بِهِ خَيْرًا يُفَقِّهْهُ فِي الدِّينِ</span><br><span class="trans">"Kujt që Allahu ia do të mirën, ia jep të kuptuarit e thellë të fesë."</span></blockquote>
+  <div class="attribution">Profeti Muhamed ﷺ — Muttefekun Alejhi <span>(Buhariu & Muslimi)</span></div>
+</div></div></section>
+
+<!-- ═══ BOOKS ═══ -->
+<section id="books"><div class="container">
+  <div class="section-title fade-up"><div class="arabic-flourish">المكتبة</div><h2>Librat e Fikhut Hanefi dhe Akides Atharije</h2><div class="divider"></div><p>Kurrikula e rekomanduar për studentin e dijes — një udhërrëfyes i plotë nga niveli fillestar deri te niveli i avancuar i fikhut Hanefi dhe akides Atharije.</p></div>
+  <div class="subsection-label fade-up">Librat e Fikhut Hanefi</div><div class="calligraphy-sm">الفقه الحنفي</div>
+  <div class="grid3" style="margin-bottom:3rem">
+    <div class="book-card fade-up"><div class="book-icon">&#x25A0;</div><h4>Mukhtasar el-Kuduri</h4><div class="author">Imam Ahmed el-Kuduri (v. 428 H)</div><div class="desc">Një nga tekstet më të famshme të fikhut Hanefi. Përmbledhje koncize por gjithëpërfshirëse që mbulon të gjithë kapitujt kryesorë: adhurimet, transaksionet, martesën dhe trashëgiminë. Studiohet si tekst hyrës në mbarë botën islame.</div><span class="tag">Fikh Hanefi</span><div class="level">Niveli 1 — Fillestar</div></div>
+    <div class="book-card fade-up"><div class="book-icon">&#x25A0;</div><h4>Nur el-Idah</h4><div class="author">Imam Hasan esh-Shurunbulali (v. 1069 H)</div><div class="desc">Tekst klasik që trajton në detaje adhurimet (ibadetet): pastërtinë, namazin, agjërimin, zekatin dhe haxhin. Studiohet së bashku me komentarin e tij të famshëm "Meraki el-Felah".</div><span class="tag">Fikh Hanefi</span><div class="level">Niveli 1–2</div></div>
+    <div class="book-card fade-up"><div class="book-icon">&#x25A0;</div><h4>el-Hidaje</h4><div class="author">Imam Burhanuddin el-Merginani (v. 593 H)</div><div class="desc">Një nga veprat më madhore në historinë e fikhut Hanefi. Shpjegim i detajuar me argumente nga Kurani dhe Suneti për çdo degë të fikhut. Për shekuj ka qenë teksti themelor në medresetë tradicionale.</div><span class="tag">Fikh Hanefi</span><div class="level">Niveli 3 — I Avancuar</div></div>
+    <div class="book-card fade-up"><div class="book-icon">&#x25A0;</div><h4>el-Ihtijar li Ta'lil el-Muhtar</h4><div class="author">Imam Abdullah el-Mavsili (v. 683 H)</div><div class="desc">Komentar gjithëpërfshirës i "el-Muhtar" me argumente dhe arsyetime të hollësishme për çdo rregull juridik. I përdorur gjerësisht si tekst mësimor për studentët e avancuar.</div><span class="tag">Fikh Hanefi</span><div class="level">Niveli 2–3</div></div>
+    <div class="book-card fade-up"><div class="book-icon">&#x25A0;</div><h4>Radd el-Muhtar 'ala ed-Durr el-Muhtar</h4><div class="author">Imam Ibn Abidin (v. 1252 H)</div><div class="desc">Kryevepra absolute e fikhut Hanefi — enciklopedi juridike në shumë vëllime. I njohur si "Hashijetu Ibn Abidin". Referenca përfundimtare për myftinjtë dhe studiuesit Hanefi në gjithë botën.</div><span class="tag">Fikh Hanefi</span><div class="level">Niveli 4 — Ekspert</div></div>
+    <div class="book-card fade-up"><div class="book-icon">&#x25A0;</div><h4>el-Fikh el-Ekber</h4><div class="author">Imam Ebu Hanife (v. 150 H)</div><div class="desc">Tekst themelor i akides nga vetë themeluesi i medhhebit. Edhe pse titulli përmban "el-fikh", kjo vepër trajton besimin islam. Dëshmi se akideja e Ebu Hanifes ishte Atharije e pastër, pa ndikime filozofike.</div><span class="tag">Akide · Hanefi</span><div class="level">Themelor</div></div>
+  </div>
+  <div class="subsection-label fade-up">Librat e Akides Atharije</div><div class="calligraphy-sm">العقيدة الأثرية</div>
+  <div class="grid3">
+    <div class="book-card fade-up"><div class="book-icon">&#x25A0;</div><h4>el-Akide et-Tahavijje</h4><div class="author">Imam Ebu Xhafer et-Tahavi (v. 321 H)</div><div class="desc">Teksti më i rëndësishëm i akides për Hanefitë — dhe për gjithë Ehli Sunetin. Përmbledh besimin e pastër të Selefëve në 105 pika. Shpjegimi më i njohur është i Ibn Ebi el-Izz el-Hanefi.</div><span class="tag">Akide Atharije</span><div class="level">Themelor</div></div>
+    <div class="book-card fade-up"><div class="book-icon">&#x25A0;</div><h4>el-Akide el-Vasitijje</h4><div class="author">Shejh el-Islam Ibn Tejmije (v. 728 H)</div><div class="desc">Përmbledhje madhështore e besimit të Ehli Sunetit, e shkruar për banorët e Vasitit. Shpjeguar gjerësisht nga Shejh Uthejmini në një vepër disa-vëllimshe.</div><span class="tag">Akide Atharije</span><div class="level">Themelor</div></div>
+    <div class="book-card fade-up"><div class="book-icon">&#x25A0;</div><h4>Kitab et-Tevhid</h4><div class="author">Imam Muhammed ibn Abdul-Vehhabi (v. 1206 H)</div><div class="desc">Libri themelor mbi tevhidin — njëshmërinë e Allahut në adhurim. Mbulon çdo aspekt me argumente nga Kurani dhe Suneti. I domosdoshëm për çdo musliman.</div><span class="tag">Akide Atharije</span><div class="level">Themelor</div></div>
+    <div class="book-card fade-up"><div class="book-icon">&#x25A0;</div><h4>Lum'at el-I'tikad</h4><div class="author">Imam Ibn Kudame el-Makdisi (v. 620 H)</div><div class="desc">Tekst konciz i akides Atharije nga një dijetar i madh Hanbeli. Mbulon cilësitë e Allahut, kaderin dhe çështjet e ditës së fundit. Shpjeguar bukur nga Shejh Uthejmini.</div><span class="tag">Akide Atharije</span><div class="level">Niveli 1</div></div>
+    <div class="book-card fade-up"><div class="book-icon">&#x25A0;</div><h4>Usul es-Sunneh</h4><div class="author">Imam Ahmed ibn Hanbel (v. 241 H)</div><div class="desc">Përmbledhje e shkurtër por thelbësore e besimit të Ehli Sunetit nga imami i Ehli Sunetit. Dokument historik dhe burim autentik i akides së pastër.</div><span class="tag">Akide Atharije</span><div class="level">Themelor</div></div>
+    <div class="book-card fade-up"><div class="book-icon">&#x25A0;</div><h4>Thelathat el-Usul</h4><div class="author">Imam Muhammed ibn Abdul-Vehhabi (v. 1206 H)</div><div class="desc">Tre parimet themelore që çdo musliman duhet t'i dijë: njohja e Zotit, njohja e fesë dhe njohja e Profetit ﷺ. Tekst i domosdoshëm për fillestarët në akide.</div><span class="tag">Akide Atharije</span><div class="level">Niveli 1</div></div>
+    <div class="book-card fade-up"><div class="book-icon">&#x25A0;</div><h4>el-Akide el-Hamevijje</h4><div class="author">Shejh el-Islam Ibn Tejmije (v. 728 H)</div><div class="desc">Përgjigje e detajuar mbi çështje të cilësive të Allahut për banorët e Hamës. Vepër madhore për ata që dëshirojnë thellim në akide.</div><span class="tag">Akide Atharije</span><div class="level">Niveli 3</div></div>
+    <div class="book-card fade-up"><div class="book-icon">&#x25A0;</div><h4>Sherh el-Akide et-Tahavijje</h4><div class="author">Ibn Ebi el-Izz el-Hanefi (v. 792 H)</div><div class="desc">Shpjegimi më autoritativ i "el-Akide et-Tahavijje" — dhe është shkruar nga një dijetar Hanefi. Dëshmi e qartë se fikhu Hanefi dhe akideja Atharije shkojnë dorë për dore. I domosdoshëm për çdo Hanefi.</div><span class="tag">Akide Atharije</span><div class="level">Niveli 2–3</div></div>
+    <div class="book-card fade-up"><div class="book-icon">&#x25A0;</div><h4>el-Ubudijje</h4><div class="author">Shejh el-Islam Ibn Tejmije (v. 728 H)</div><div class="desc">Trajtim i thellë mbi konceptin e adhurimit (<em>ibadetit</em>) në Islam. Eksploron kuptimin e vërtetë të robërimit ndaj Allahut dhe manifestimet e tij në jetën e muslimanit.</div><span class="tag">Akide Atharije</span><div class="level">Niveli 3</div></div>
+  </div>
+  <blockquote class="callout fade-up" style="margin-top:2.5rem">
+    <p style="font-family:'Amiri',serif;font-size:1.2rem;margin-bottom:.4rem;color:var(--gold)">Këshillë për studentin e dijes</p>
+    <p>Rruga ideale për studentin Hanefi që dëshiron të ndjekë akiden Atharije: Fillo me <strong>Mukhtasar el-Kuduri</strong> (fikh) dhe <strong>Thelathat el-Usul</strong> (akide). Pasi t'i kesh përvetësuar, avanco te <strong>Nur el-Idah</strong> dhe <strong>Kitab et-Tevhid</strong>. Në nivelin e tretë, studio <strong>el-Akide et-Tahavijje</strong> me shpjegimin e Ibn Ebi el-Izzit dhe <strong>el-Hidaje</strong>. Kjo është rruga e rekomanduar nga dijetarët Hanefi-Selefi në Kosovë dhe që përputhet me traditën e Ehli Sunetit.</p>
+    <div class="src">— Bazuar në këshillat e Shejh Mustafë Bajramit dhe Shejh Ekrem Avdiut</div>
+  </blockquote>
+</div></section>
+
+<!-- ═══ AUDIO LECTURES ═══ -->
+<section id="audio"><div class="container">
+  <div class="section-title fade-up"><div class="arabic-flourish">محاضرات</div><h2><span class="sq">Audio Ligjërata</span><span class="en">Audio Lectures</span></h2><div class="divider"></div><p><span class="sq">Dëgjo ligjëratat më të mira nga dijetarët Hanefi-Selefi në Kosovë — fikh, akide, tefsir dhe audio-libra.</span><span class="en">Listen to the best lectures from Hanafi-Salafi scholars in Kosovo — fiqh, aqidah, tafsir, and audio books.</span></p></div>
+
+  <div style="display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem" class="fade-up">
+    <button class="audio-tab active" onclick="switchAudio('fiqh')" id="atabFiqh" style="padding:.5rem 1.2rem;border-radius:2rem;border:1.5px solid var(--gold);background:var(--gold);color:#0a0a08;font-weight:700;cursor:pointer;font-size:.82rem;transition:all .3s"><span class="sq">Fikh</span><span class="en">Fiqh</span></button>
+    <button class="audio-tab" onclick="switchAudio('aqidah')" id="atabAqidah" style="padding:.5rem 1.2rem;border-radius:2rem;border:1.5px solid var(--border);background:transparent;color:var(--text-secondary);font-weight:600;cursor:pointer;font-size:.82rem;transition:all .3s"><span class="sq">Akide</span><span class="en">Aqidah</span></button>
+    <button class="audio-tab" onclick="switchAudio('tafsir')" id="atabTafsir" style="padding:.5rem 1.2rem;border-radius:2rem;border:1.5px solid var(--border);background:transparent;color:var(--text-secondary);font-weight:600;cursor:pointer;font-size:.82rem;transition:all .3s">Tefsir</button>
+    <button class="audio-tab" onclick="switchAudio('books')" id="atabBooks" style="padding:.5rem 1.2rem;border-radius:2rem;border:1.5px solid var(--border);background:transparent;color:var(--text-secondary);font-weight:600;cursor:pointer;font-size:.82rem;transition:all .3s"><span class="sq">Libra Audio</span><span class="en">Audio Books</span></button>
+  </div>
+
+  <div id="audioFiqh" class="audio-grid grid2 fade-up">
+    <div class="glass-card audio-card" data-id="fiqh1" data-title="Hadithet e Buhariut — Dr. Shefqet Krasniqi" onclick="playAudio(this,'https://www.youtube.com/embed?listType=playlist&list=PLZzZzZzZzZzZzZzZz')">
+      <div style="display:flex;gap:.8rem;align-items:center"><span style="font-size:2rem;color:var(--gold)">&#x25B6;</span><div><h4 style="color:var(--gold);font-size:.9rem"><span class="sq">Hadithet e Buhariut — Shpjegim i plotë</span><span class="en">Sahih al-Bukhari — Full Commentary</span></h4><p style="font-size:.78rem;color:var(--text-muted)">Dr. Shefqet Krasniqi · <span class="sq">92+ ligjërata</span><span class="en">92+ lectures</span></p></div></div>
+    </div>
+    <div class="glass-card audio-card" data-id="fiqh2" data-title="Nur el-Idah — Fikhu Hanefi" onclick="playAudio(this,'https://www.youtube.com/embed?listType=playlist&list=PLZzZzZzZzZzZzZzZz')">
+      <div style="display:flex;gap:.8rem;align-items:center"><span style="font-size:2rem;color:var(--gold)">&#x25B6;</span><div><h4 style="color:var(--gold);font-size:.9rem"><span class="sq">Nur el-Idah — Fikhu Hanefi (Adhurimet)</span><span class="en">Nur al-Idah — Hanafi Fiqh (Worship)</span></h4><p style="font-size:.78rem;color:var(--text-muted)">Shejh Ekrem Avdiu · <span class="sq">Seri e plotë</span><span class="en">Full series</span></p></div></div>
+    </div>
+    <div class="glass-card audio-card" data-id="fiqh3" data-title="Fikhu i Namazit — Shefqet Krasniqi" onclick="playAudio(this,'https://www.youtube.com/embed?listType=search&list=Shefqet+Krasniqi+namazi+hanefi')">
+      <div style="display:flex;gap:.8rem;align-items:center"><span style="font-size:2rem;color:var(--gold)">&#x25B6;</span><div><h4 style="color:var(--gold);font-size:.9rem"><span class="sq">Fikhu i Namazit sipas Medhhebit Hanefi</span><span class="en">Fiqh of Salah — Hanafi Madhhab</span></h4><p style="font-size:.78rem;color:var(--text-muted)"><span class="sq">Shefqet Krasniqi &amp; Shejh Mustafë Bajrami</span><span class="en">Shefqet Krasniqi &amp; Sh. Mustafë Bajrami</span></p></div></div>
+    </div>
+    <div class="glass-card audio-card" data-id="fiqh4" data-title="el-Hidaje — Fikhu Hanefi i avancuar" onclick="playAudio(this,'https://www.youtube.com/embed?listType=search&list=el+Hidaje+shqip')">
+      <div style="display:flex;gap:.8rem;align-items:center"><span style="font-size:2rem;color:var(--gold)">&#x25B6;</span><div><h4 style="color:var(--gold);font-size:.9rem"><span class="sq">el-Hidaje — Shpjegim i Avancuar i Fikhut Hanefi</span><span class="en">al-Hidayah — Advanced Hanafi Fiqh</span></h4><p style="font-size:.78rem;color:var(--text-muted)"><span class="sq">Dijetarë të Kosovës</span><span class="en">Kosovo Scholars</span></p></div></div>
+    </div>
+  </div>
+
+  <div id="audioAqidah" class="audio-grid grid2 fade-up" style="display:none">
+    <div class="glass-card audio-card" data-id="aqd1" data-title="Akide Tahavije — Dr. Shefqet Krasniqi (46+ ligjërata)" onclick="playAudio(this,'https://www.youtube.com/embed?listType=search&list=Shefqet+Krasniqi+Akide+Tahavije+shqip')">
+      <div style="display:flex;gap:.8rem;align-items:center"><span style="font-size:2rem;color:var(--gold)">&#x25B6;</span><div><h4 style="color:var(--gold);font-size:.9rem"><span class="sq">Akide Tahavije — Dr. Shefqet Krasniqi (46+ ligjërata)</span><span class="en">Aqidah Tahawiyyah — Dr. Shefqet Krasniqi (46+ lectures)</span></h4><p style="font-size:.78rem;color:var(--text-muted)"><span class="sq">Shpjegim i plotë i akides më të famshme · Playlist</span><span class="en">Full commentary on the most famous aqidah · Playlist</span></p></div></div>
+    </div>
+    <div class="glass-card audio-card" data-id="aqd2" data-title="Kitab et-Tevhid — Lulzim Perquku (Playlist)" onclick="playAudio(this,'https://www.youtube.com/embed/videoseries?list=PLDdVuP20jv8VkVv0MIkQxQzaLEYV0UwPQ')">
+      <div style="display:flex;gap:.8rem;align-items:center"><span style="font-size:2rem;color:var(--gold)">&#x25B6;</span><div><h4 style="color:var(--gold);font-size:.9rem"><span class="sq">Kitab et-Tevhid — Lulzim Perquku (Playlist)</span><span class="en">Kitab at-Tawhid — Lulzim Perquku (Playlist)</span></h4><p style="font-size:.78rem;color:var(--text-muted)"><span class="sq">Shpjegim i plotë në shqip · Qendra Udhëzimi</span><span class="en">Full commentary in Albanian · Qendra Udhezimi</span></p></div></div>
+    </div>
+    <div class="glass-card audio-card" data-id="aqd2b" data-title="Kitab et-Tevhid — Bajram Beluli (Kanali)" onclick="playAudio(this,'https://www.youtube.com/embed?listType=user_uploads&list=@hoxhebajrambeluli6009')">
+      <div style="display:flex;gap:.8rem;align-items:center"><span style="font-size:2rem;color:var(--gold)">&#x25B6;</span><div><h4 style="color:var(--gold);font-size:.9rem"><span class="sq">Kitab et-Tevhid — Bajram Beluli (Kanali)</span><span class="en">Kitab at-Tawhid — Bajram Beluli (Channel)</span></h4><p style="font-size:.78rem;color:var(--text-muted)"><span class="sq">Shpjegim në shqip · Të gjitha ligjëratat</span><span class="en">Commentary in Albanian · All lectures</span></p></div></div>
+    </div>
+    <div class="glass-card audio-card" data-id="aqd2c" data-title="Tevhidi — Shejh Mustafë Bajrami" onclick="playAudio(this,'https://www.youtube.com/embed?listType=search&list=Mustaf%C3%AB+Bajrami+tevhid+xhemati+emshir')">
+      <div style="display:flex;gap:.8rem;align-items:center"><span style="font-size:2rem;color:var(--gold)">&#x25B6;</span><div><h4 style="color:var(--gold);font-size:.9rem"><span class="sq">Tevhidi — Shejh Mustafë Bajrami</span><span class="en">Tawhid — Sh. Mustafë Bajrami</span></h4><p style="font-size:.78rem;color:var(--text-muted)"><span class="sq">Xhemati Emshir, Prishtinë · Seri e plotë</span><span class="en">Emshir Community, Prishtina · Full series</span></p></div></div>
+    </div>
+    <div class="glass-card audio-card" data-id="aqd4" data-title="Katër Rregullat e Shirkut — Xhemal Jakupi (6 pjesë)" onclick="playAudio(this,'https://www.youtube.com/embed?listType=search&list=Xhemal+Jakupi+Kat%C3%ABr+Rregullat+e+Shirkut')">
+      <div style="display:flex;gap:.8rem;align-items:center"><span style="font-size:2rem;color:var(--gold)">&#x25B6;</span><div><h4 style="color:var(--gold);font-size:.9rem"><span class="sq">Katër Rregullat e Shirkut — Xhemal Jakupi (6 pjesë)</span><span class="en">The Four Rules of Shirk — Xhemal Jakupi (6 parts)</span></h4><p style="font-size:.78rem;color:var(--text-muted)">Xhamia el-Fet'h, Shkup · <span class="sq">Seri e plotë</span><span class="en">Full series</span></p></div></div>
+    </div>
+    <div class="glass-card audio-card" data-id="aqd5" data-title="Thelathat el-Usul — Enis Rama" onclick="playAudio(this,'https://www.youtube.com/embed?listType=search&list=Enis+Rama+Thelathat+el+Usul+shqip')">
+      <div style="display:flex;gap:.8rem;align-items:center"><span style="font-size:2rem;color:var(--gold)">&#x25B6;</span><div><h4 style="color:var(--gold);font-size:.9rem"><span class="sq">Thelathat el-Usul — Enis Rama</span><span class="en">Thalathat al-Usul — Enis Rama</span></h4><p style="font-size:.78rem;color:var(--text-muted)"><span class="sq">Tre Parimet Themelore · Seri e plotë</span><span class="en">The Three Principles · Full series</span></p></div></div>
+    </div>
+    <div class="glass-card audio-card" data-id="aqd6" data-title="Akideja Selefije — Sadullah Bajrami" onclick="playAudio(this,'https://www.youtube.com/embed?listType=search&list=Sadullah+Bajrami+akide+selefije')">
+      <div style="display:flex;gap:.8rem;align-items:center"><span style="font-size:2rem;color:var(--gold)">&#x25B6;</span><div><h4 style="color:var(--gold);font-size:.9rem"><span class="sq">Akideja Selefije — Sadullah Bajrami</span><span class="en">Salafi Aqidah — Sadullah Bajrami</span></h4><p style="font-size:.78rem;color:var(--text-muted)"><span class="sq">Ligjërata mbi akiden e Selefëve</span><span class="en">Lectures on the Aqidah of the Salaf</span></p></div></div>
+    </div>
+  </div>
+
+  <div id="audioTafsir" class="audio-grid grid2 fade-up" style="display:none">
+    <div class="glass-card audio-card" data-id="taf1" data-title="Tefsiri i Kuranit — Dr. Shefqet Krasniqi" onclick="playAudio(this,'https://www.youtube.com/embed?listType=search&list=Shefqet+Krasniqi+Tefsiri+Kuranit')">
+      <div style="display:flex;gap:.8rem;align-items:center"><span style="font-size:2rem;color:var(--gold)">&#x25B6;</span><div><h4 style="color:var(--gold);font-size:.9rem"><span class="sq">Tefsiri i Kuranit — Dr. Shefqet Krasniqi (i plotë, 114 sure)</span><span class="en">Tafsir of the Quran — Dr. Shefqet Krasniqi (complete, 114 surahs)</span></h4><p style="font-size:.78rem;color:var(--text-muted)"><span class="sq">Në vazhdim — mbi 200+ ligjërata</span><span class="en">Ongoing — 200+ lectures</span></p></div></div>
+    </div>
+    <div class="glass-card audio-card" data-id="taf2" data-title="Tefsir — Shejh Idriz Bilalli" onclick="playAudio(this,'https://www.youtube.com/embed?listType=search&list=Idriz+Bilalli+tefsir+Kuran')">
+      <div style="display:flex;gap:.8rem;align-items:center"><span style="font-size:2rem;color:var(--gold)">&#x25B6;</span><div><h4 style="color:var(--gold);font-size:.9rem"><span class="sq">Tefsir i Kuranit — Shejh Idriz Bilalli</span><span class="en">Tafsir of the Quran — Sh. Idriz Bilalli</span></h4><p style="font-size:.78rem;color:var(--text-muted)"><span class="sq">Lugina e Preshevës</span><span class="en">Presheva Valley</span></p></div></div>
+    </div>
+    <div class="glass-card audio-card" data-id="taf3" data-title="Sure të zgjedhura — Shefqet Krasniqi" onclick="playAudio(this,'https://www.youtube.com/embed?listType=search&list=Shefqet+Krasniqi+tefsir+Jasin+Kehf')">
+      <div style="display:flex;gap:.8rem;align-items:center"><span style="font-size:2rem;color:var(--gold)">&#x25B6;</span><div><h4 style="color:var(--gold);font-size:.9rem"><span class="sq">Tefsir i Sureve të Zgjedhura: Jasin, Kehf, Mulk, Vakia</span><span class="en">Selected Surahs Tafsir: Yasin, Kahf, Mulk, Waqiah</span></h4><p style="font-size:.78rem;color:var(--text-muted)">Dr. Shefqet Krasniqi</p></div></div>
+    </div>
+    <div class="glass-card audio-card" data-id="taf4" data-title="Tefsir — Shejh Fadil Hasani" onclick="playAudio(this,'https://www.youtube.com/embed?listType=search&list=Fadil+Hasani+tefsir')">
+      <div style="display:flex;gap:.8rem;align-items:center"><span style="font-size:2rem;color:var(--gold)">&#x25B6;</span><div><h4 style="color:var(--gold);font-size:.9rem"><span class="sq">Tefsir i Kuranit — Shejh Fadil Hasani</span><span class="en">Tafsir of the Quran — Sh. Fadil Hasani</span></h4><p style="font-size:.78rem;color:var(--text-muted)"><span class="sq">Ligjërata javore</span><span class="en">Weekly lectures</span></p></div></div>
+    </div>
+  </div>
+
+  <div id="audioBooks" class="audio-grid grid2 fade-up" style="display:none">
+    <div class="glass-card audio-card" data-id="bok1" data-title="Mukhtasar el-Kuduri — Audio Libër" onclick="playAudio(this,'https://www.youtube.com/embed?listType=search&list=Mukhtasar+el+Kuduri+shqip')">
+      <div style="display:flex;gap:.8rem;align-items:center"><span style="font-size:2rem;color:var(--gold)">&#x25B6;</span><div><h4 style="color:var(--gold);font-size:.9rem"><span class="sq">Mukhtasar el-Kuduri — Audio Libër (Fikh Hanefi)</span><span class="en">Mukhtasar al-Quduri — Audio Book (Hanafi Fiqh)</span></h4><p style="font-size:.78rem;color:var(--text-muted)"><span class="sq">Lexim i plotë në shqip</span><span class="en">Full reading in Albanian</span></p></div></div>
+    </div>
+    <div class="glass-card audio-card" data-id="bok2" data-title="Kitab et-Tevhid — Audio Libër" onclick="playAudio(this,'https://www.youtube.com/embed?listType=search&list=Kitab+et+Tevhid+audio+shqip')">
+      <div style="display:flex;gap:.8rem;align-items:center"><span style="font-size:2rem;color:var(--gold)">&#x25B6;</span><div><h4 style="color:var(--gold);font-size:.9rem"><span class="sq">Kitab et-Tevhid — Audio Libër i plotë</span><span class="en">Kitab at-Tawhid — Complete Audio Book</span></h4><p style="font-size:.78rem;color:var(--text-muted)"><span class="sq">Imam Muhammed ibn Abdul-Vehhabi</span><span class="en">Imam Muhammad ibn Abdul-Wahhab</span></p></div></div>
+    </div>
+    <div class="glass-card audio-card" data-id="bok3" data-title="el-Akide et-Tahavijje — Audio Libër" onclick="playAudio(this,'https://www.youtube.com/embed?listType=search&list=Akide+Tahavije+audio+shqip')">
+      <div style="display:flex;gap:.8rem;align-items:center"><span style="font-size:2rem;color:var(--gold)">&#x25B6;</span><div><h4 style="color:var(--gold);font-size:.9rem"><span class="sq">el-Akide et-Tahavijje — Audio Libër</span><span class="en">al-Aqidah at-Tahawiyyah — Audio Book</span></h4><p style="font-size:.78rem;color:var(--text-muted)"><span class="sq">Imam et-Tahavi · Lexim në shqip</span><span class="en">Imam at-Tahawi · Albanian reading</span></p></div></div>
+    </div>
+    <div class="glass-card audio-card" data-id="bok4" data-title="Rijadu es-Salihin — Audio Libër" onclick="playAudio(this,'https://www.youtube.com/embed?listType=search&list=Rijadu+es+Salihin+shqip')">
+      <div style="display:flex;gap:.8rem;align-items:center"><span style="font-size:2rem;color:var(--gold)">&#x25B6;</span><div><h4 style="color:var(--gold);font-size:.9rem"><span class="sq">Rijadu es-Salihin — Kopshtet e të Mirëve (Audio)</span><span class="en">Riyad as-Salihin — Gardens of the Righteous (Audio)</span></h4><p style="font-size:.78rem;color:var(--text-muted)"><span class="sq">Imam en-Nevevi · Lexim shqip</span><span class="en">Imam an-Nawawi · Albanian reading</span></p></div></div>
+    </div>
+  </div>
+
+  <!-- Player -->
+  <div id="audioPlayer" class="glass-card fade-up" style="display:none;margin-top:2rem;padding:1.5rem">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem">
+      <strong id="nowPlaying" style="color:var(--gold);font-size:.9rem"></strong>
+      <button onclick="closePlayer()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1.2rem">&times;</button>
+    </div>
+    <iframe id="ytPlayer" style="width:100%;height:360px;border-radius:.8rem;border:none" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    <div style="margin-top:.8rem;display:flex;gap:.8rem;align-items:center;flex-wrap:wrap">
+      <span style="font-size:.78rem;color:var(--text-muted)"><span class="sq">Ose inqizo zërin tënd:</span><span class="en">Or record your voice:</span></span>
+      <button id="recBtn" onclick="toggleRecording()" style="padding:.4rem 1rem;border-radius:2rem;border:1.5px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer;font-size:.78rem;font-weight:600">&#x25CF; <span class="sq">Inqizo</span><span class="en">Record</span></button>
+      <button id="playRecBtn" onclick="playRecording()" style="display:none;padding:.4rem 1rem;border-radius:2rem;border:1.5px solid var(--gold);background:var(--gold);color:#0a0a08;cursor:pointer;font-size:.78rem;font-weight:600">&#x25B6; <span class="sq">Dëgjo</span><span class="en">Play</span></button>
+      <span id="recStatus" style="font-size:.72rem;color:var(--text-muted)"></span>
+    </div>
+    <audio id="recAudio" style="display:none" controls></audio>
+  </div>
+
+  <!-- Most Listened -->
+  <div class="glass-card fade-up" style="margin-top:2.5rem">
+    <h3 style="text-align:center;font-family:'Amiri',serif;color:var(--gold);margin-bottom:1rem;font-size:1.3rem"><span class="sq">Më të Dëgjuarat</span><span class="en">Most Listened</span></h3>
+    <div id="mostListened"><p style="text-align:center;color:var(--text-muted);font-size:.85rem"><span class="sq">Kliko mbi ligjëratat për t'i dëgjuar — më të dëgjuarat do të shfaqen këtu.</span><span class="en">Click on lectures to listen — the most listened will appear here.</span></p></div>
+  </div>
+</div></section>
+
+<!-- ═══ COMMUNITY ═══ -->
+<section id="community" class="alt"><div class="container">
+  <div class="section-title fade-up"><div class="arabic-flourish">المجتمع</div><h2><span class="sq">Komuniteti</span><span class="en">Community</span></h2><div class="divider"></div><p><span class="sq">Regjistrohu dhe bashkohu me komunitetin e Nur ul-Ilm. Ndaj përvojën tënde, lër një recension dhe lidhu me muslimanët e tjerë.</span><span class="en">Register and join the Nur ul-Ilm community. Share your experience, leave a review, and connect with other Muslims.</span></p></div>
+
+  <!-- Auth Forms (shown when not logged in) -->
+  <div id="authBox" class="glass-card fade-up" style="max-width:500px;margin:0 auto">
+    <div style="display:flex;gap:0;margin-bottom:1.5rem;border-bottom:2px solid var(--border)">
+      <button id="tabLogin" class="auth-tab active" onclick="switchAuthTab('login')" style="flex:1;padding:.7rem;background:none;border:none;color:var(--gold);font-weight:700;cursor:pointer;font-size:.9rem;border-bottom:2px solid var(--gold);margin-bottom:-2px;transition:all .3s">Hyrja / Login</button>
+      <button id="tabRegister" class="auth-tab" onclick="switchAuthTab('register')" style="flex:1;padding:.7rem;background:none;border:none;color:var(--text-muted);font-weight:600;cursor:pointer;font-size:.9rem;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .3s">Regjistrimi / Register</button>
+    </div>
+    <div id="formLogin">
+      <div class="form-group"><label>Username</label><input type="text" id="loginUser" placeholder="Username..."></div>
+      <div class="form-group"><label>Fjalëkalimi / Password</label><input type="password" id="loginPass" placeholder="Password..."></div>
+      <button class="submit" onclick="doLogin()" style="width:100%">Hyr / Login</button>
+      <p id="loginError" style="color:#cc4444;font-size:.8rem;margin-top:.5rem;display:none"></p>
+    </div>
+    <div id="formRegister" style="display:none">
+      <div class="form-group"><label>Username</label><input type="text" id="regUser" placeholder="Zgjidh një username..."></div>
+      <div class="form-group"><label>Fjalëkalimi / Password</label><input type="password" id="regPass" placeholder="Password..."></div>
+      <div class="form-group"><label>Konfirmo fjalëkalimin / Confirm password</label><input type="password" id="regPass2" placeholder="Rishkruaj passwordin..."></div>
+      <div style="margin:1rem 0;display:flex;align-items:center;gap:.5rem"><input type="checkbox" id="regMuslim" style="width:auto;accent-color:var(--gold)" required><label for="regMuslim" style="display:inline;font-size:.85rem;color:var(--text-secondary);font-weight:400"><span class="sq">Jam musliman / muslimane</span><span class="en">I am a Muslim</span></label></div>
+      <button class="submit" onclick="doRegister()" style="width:100%">Regjistrohu / Register</button>
+      <p id="regError" style="color:#cc4444;font-size:.8rem;margin-top:.5rem;display:none"></p>
+    </div>
+  </div>
+
+  <!-- Logged-in view -->
+  <div id="userBox" class="glass-card fade-up" style="max-width:700px;margin:0 auto;display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem">
+      <div><span style="font-family:'Amiri',serif;color:var(--gold);font-size:1.3rem">السلام عليكم</span> <strong id="displayName" style="color:var(--text)"></strong></div>
+      <button onclick="doLogout()" style="background:var(--border);border:none;color:var(--text-secondary);padding:.4rem 1rem;border-radius:2rem;cursor:pointer;font-size:.78rem;font-weight:600">Dil / Logout</button>
+    </div>
+    <div style="margin-bottom:1.5rem">
+      <p style="font-size:.84rem;color:var(--text-secondary);margin-bottom:.5rem"><span class="sq">Lër një recension për këtë platformë:</span><span class="en">Leave a review for this platform:</span></p>
+      <div style="display:flex;gap:.3rem;margin-bottom:.6rem" id="starPicker">
+        <span style="font-size:1.4rem;cursor:pointer;color:var(--border)" onmouseover="hoverStar(1)" onmouseout="resetStars()" onclick="setStars(1)">★</span>
+        <span style="font-size:1.4rem;cursor:pointer;color:var(--border)" onmouseover="hoverStar(2)" onmouseout="resetStars()" onclick="setStars(2)">★</span>
+        <span style="font-size:1.4rem;cursor:pointer;color:var(--border)" onmouseover="hoverStar(3)" onmouseout="resetStars()" onclick="setStars(3)">★</span>
+        <span style="font-size:1.4rem;cursor:pointer;color:var(--border)" onmouseover="hoverStar(4)" onmouseout="resetStars()" onclick="setStars(4)">★</span>
+        <span style="font-size:1.4rem;cursor:pointer;color:var(--border)" onmouseover="hoverStar(5)" onmouseout="resetStars()" onclick="setStars(5)">★</span>
+      </div>
+      <textarea id="reviewText" placeholder="Shkruaj recensionin tënd... / Write your review..." style="width:100%;padding:.8rem;border-radius:.6rem;border:1.5px solid var(--input-border);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:.85rem;min-height:80px;resize:vertical;margin-bottom:.6rem"></textarea>
+      <button class="submit" onclick="submitReview()">Publiko Recensionin / Post Review</button>
+    </div>
+  </div>
+
+  <!-- Reviews Wall -->
+  <div style="margin-top:2.5rem" class="fade-up">
+    <h3 style="text-align:center;font-family:'Amiri',serif;color:var(--gold);margin-bottom:1.5rem;font-size:1.4rem"><span class="sq">Recensionet e Komunitetit</span><span class="en">Community Reviews</span></h3>
+    <div class="grid2" id="reviewsWall"></div>
+  </div>
+</div></section>
+
+<!-- ═══ IDEAS ═══ -->
+<section id="ideas" class="alt"><div class="container">
+  <div class="section-title fade-up"><div class="arabic-flourish">أفكار</div><h2><span class="sq">Çfarë idesh mund të jap për këtë faqe?</span><span class="en">What ideas can I contribute to this site?</span></h2><div class="divider"></div><p><span class="sq">Ndihmo këtë projekt të rritet! Dërgo sugjerimet, kritikat dhe idetë e tua për ta bërë këtë platformë më të dobishme për komunitetin në Kosovë.</span><span class="en">Help this project grow! Send your suggestions, critiques, and ideas to make this platform more useful for the community in Kosovo.</span></p></div>
+  <div class="glass-card fade-up qa-form">
+    <form id="ideaForm">
+      <div class="form-group"><label for="name"><span class="sq">Emri yt</span><span class="en">Your name</span></label><input type="text" id="name" placeholder="Shkruaj emrin..."><div style="margin-top:.4rem;display:flex;align-items:center;gap:.4rem"><input type="checkbox" id="anon" style="width:auto;accent-color:var(--gold)"><label for="anon" style="display:inline;font-size:.8rem;font-weight:400;color:var(--text-secondary)"><span class="sq">Dërgo si anonim</span><span class="en">Submit anonymously</span></label></div></div>
+      <div class="form-group"><label for="category"><span class="sq">Kategoria e idesë</span><span class="en">Idea category</span></label><select id="category"><option value="">Zgjidh kategorinë...</option><option value="Dizajni & Pamja">Dizajni & Pamja</option><option value="Përmbajtja & Artikujt">Përmbajtja & Artikujt</option><option value="Libra & Burime">Libra & Burime</option><option value="Funksionalitete të reja">Funksionalitete të reja</option><option value="Komuniteti & Forum">Komuniteti & Forum</option><option value="Tjetër">Tjetër</option></select></div>
+      <div class="form-group"><label for="learn"><span class="sq">Nga cilët dijetarë mësojmë dhe për çfarë teme?</span><span class="en">Which scholars can we learn from and on what topics?</span></label><textarea id="learn" placeholder="Shëno emrin e dijetarit dhe temat që mund të mësohen prej tij (psh: Shefqet Krasniqi — Akide, Fikh; Mustafë Bajrami — Tevhid, Sunet...)"></textarea></div>
+      <div class="form-group"><label for="careful"><span class="sq">Këshilla — Çfarë duhet pasur kujdes?</span><span class="en">Advice — What should we be careful about?</span></label><textarea id="careful" placeholder="Çfarë këshille ke për këtë projekt? Për çfarë duhet të kemi kujdes?"></textarea></div>
+      <div class="form-group"><label for="idea"><span class="sq">Ideja jote *</span><span class="en">Your idea *</span></label><textarea id="idea" placeholder="Përshkruaj idenë tënde me detaje..." required></textarea></div>
+      <button type="submit" class="submit"><span class="sq">Dërgo Idenë</span><span class="en">Submit Idea</span></button>
+    </form>
+  </div>
+  <div class="ideas-list glass-card fade-up" style="margin-top:2rem">
+    <h4><span class="sq">Ide të sugjeruara nga komuniteti</span><span class="en">Community suggested ideas</span></h4>
+    <div id="ideasContainer">
+      <div class="idea-item"><span class="vote">15</span><strong>Shto një seksion me audio-ligjërata</strong> të dijetarëve nga Kosova — hytbe, ligjërata dhe mësime të regjistruara.</div>
+      <div class="idea-item"><span class="vote">11</span><strong>Përkthe librat kryesorë</strong> të fikhut Hanefi në gjuhën shqipe me shpjegime audio për çdo kapitull.</div>
+      <div class="idea-item"><span class="vote">9</span><strong>Krijo një kalendar interaktiv</strong> me oraret e namazit për të gjitha qytetet e Kosovës dhe njoftime për ligjërata.</div>
+      <div class="idea-item"><span class="vote">7</span><strong>Shto një hartë të xhamive</strong> dhe qendrave islame në Kosovë që ndjekin akiden Atharije dhe fikhun Hanefi.</div>
+      <div class="idea-item"><span class="vote">6</span><strong>Krijo një forum Pyetje-Përgjigje</strong> ku njerëzit mund të pyesin rreth fikhut Hanefi dhe të marrin përgjigje nga dijetarët.</div>
+    </div>
+  </div>
+</div></section>
+
+<footer>
+  <div class="basmala">بسم الله الرحمن الرحيم</div>
+  <div class="salam">السلام عليكم ورحمة الله وبركاته</div>
+  <p><span class="sq">Nur ul-Ilm (نور العلم) — Drita e Dijes · Përkushtim në rrugën e Selefëve, me fikhun Hanefi dhe akiden Atharije.</span><span class="en">Nur ul-Ilm (نور العلم) — Light of Knowledge · Dedication to the path of the Salaf, with Hanafi fiqh and Athari aqidah.</span></p>
+  <p style="margin-top:.4rem;font-size:.76rem;opacity:.5">Kosovë · 1448 H · اللهم علمنا ما ينفعنا وانفعنا بما علمتنا</p>
+</footer>
+
+<script>
+(function(){
+  const c=document.getElementById('particles'),ctx=c.getContext('2d');
+  let w,h,ps=[];
+  function resize(){w=c.width=window.innerWidth;h=c.height=window.innerHeight}
+  resize();window.addEventListener('resize',resize);
+  for(let i=0;i<35;i++)ps.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.5,vx:(Math.random()-.5)*.15,vy:(Math.random()-.5)*.15});
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    ps.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0)p.x=w;if(p.x>w)p.x=0;if(p.y<0)p.y=h;if(p.y>h)p.y=0;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(201,168,76,${Math.random()*.1+.04})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+const themeBtn=document.querySelector('.theme-toggle');
+function toggleTheme(){
+  const html=document.documentElement;
+  const cur=html.getAttribute('data-theme');
+  const next=cur==='light'?'dark':'light';
+  html.setAttribute('data-theme',next);
+  themeBtn.innerHTML=next==='light'?'&#x263D;':'&#x2600;';
+  localStorage.setItem('theme',next);
+}
+(function(){
+  const saved=localStorage.getItem('theme')||'dark';
+  document.documentElement.setAttribute('data-theme',saved);
+  themeBtn.innerHTML=saved==='light'?'&#x263D;':'&#x2600;';
+})();
+
+const obs=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+
+const secs=document.querySelectorAll('section[id]');
+const nlinks=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  secs.forEach(s=>{if(window.scrollY>=s.offsetTop-120)cur=s.getAttribute('id')});
+  nlinks.forEach(a=>{a.classList.remove('active');if(a.getAttribute('href')==='#'+cur)a.classList.add('active')});
+});
+
+document.getElementById('ideaForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const anon=document.getElementById('anon').checked;
+  const name=anon?'Anonim':(document.getElementById('name').value.trim()||'Anonim');
+  const idea=document.getElementById('idea').value.trim();
+  const careful=document.getElementById('careful').value.trim();
+  const learn=document.getElementById('learn').value.trim();
+  const cat=document.getElementById('category').value||'Tjetër';
+  if(!idea)return;
+  const cnt=document.getElementById('ideasContainer');
+  const d=document.createElement('div');
+  d.className='idea-item';
+  let html=`<span class="vote">1</span><strong>${name}</strong>&nbsp;<span style="font-size:.7rem;color:var(--text-muted)">[${cat}]</span> — ${idea}`;
+  if(learn)html+=`<br><span style="font-size:.8rem;color:var(--gold);margin-left:2.2rem">&#x25C6; Mëso nga: ${learn}</span>`;
+  if(careful)html+=`<br><span style="font-size:.78rem;color:var(--gold);margin-left:2.2rem">&#x26A0; Kujdes: ${careful}</span>`;
+  d.innerHTML=html;
+  cnt.prepend(d);
+  this.reset();
+  d.style.transition='background .5s';
+  d.style.background='var(--badge-bg)';
+  setTimeout(()=>d.style.background='',900);
+});
+
+document.querySelector('.nav-toggle').addEventListener('click',function(){
+  document.querySelector('.nav-links').classList.toggle('open');
+});
+
+/* ── LANGUAGE TOGGLE ── */
+function toggleLang(){
+  const html=document.documentElement;
+  const cur=html.getAttribute('lang');
+  const next=cur==='en'?'sq':'en';
+  html.setAttribute('lang',next);
+  document.querySelector('.lang-toggle').textContent=next==='en'?'EN':'SQ';
+  localStorage.setItem('lang',next);
+  document.title=next==='en'?'Nur ul-Ilm (نور العلم) — Light of Knowledge · Hanafi Fiqh & Athari Aqidah':'Nur ul-Ilm (نور العلم) — Drita e Dijes · Hanafi Fikh & Athari Akide';
+}
+(function(){
+  const saved=localStorage.getItem('lang')||'sq';
+  document.documentElement.setAttribute('lang',saved);
+  document.querySelector('.lang-toggle').textContent=saved==='en'?'EN':'SQ';
+  if(saved==='en')document.title='Nur ul-Ilm (نور العلم) — Light of Knowledge · Hanafi Fiqh & Athari Aqidah';
+})();
+
+/* ── COMMUNITY: Auth + Reviews ── */
+let currentUser=null,userStars=0;
+const seedReviews=[
+  {user:'Arbër G.',stars:5,text:'Faqja më e mirë për të mësuar fikhun Hanefi dhe akiden Atharije në gjuhën shqipe. E rekomandoj për çdo musliman në Kosovë!'},
+  {user:'Lejla H.',stars:5,text:'Më pëlqeu shumë seksioni i librave. Kam gjetur një udhërrëfyes të qartë se çfarë të studioj dhe në çfarë radhe. XhazakAllahu khajran!'},
+  {user:'Fatmir M.',stars:4,text:'Dizajni është i mrekullueshëm, shumë i qetë dhe profesional. Do të doja të shihja më shumë audio-ligjërata në të ardhmen.'},
+  {user:'Blerina K.',stars:5,text:'Seksioni i fetvave është shumë i dobishëm. Më në fund një platformë që kombinon fikhun Hanefi me akiden e pastër Atharije. Allahu ju shpërbleftë!'},
+  {user:'Ylli R.',stars:5,text:'Thëniet e dijetarëve janë frymëzuese. E kam ndarë këtë faqe me gjithë familjen time. Vazhdoni kështu!'},
+  {user:'Hana S.',stars:4,text:'Shumë informuese dhe e strukturuar mirë. Më pëlqen që ka kaligrafi arabe dhe se ka opsionin shqip/anglisht.'},
+];
+
+function loadReviews(){
+  let reviews=JSON.parse(localStorage.getItem('nurReviews')||'null')||seedReviews;
+  const wall=document.getElementById('reviewsWall');
+  wall.innerHTML=reviews.map(r=>`<div class="glass-card" style="padding:1.5rem"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem"><strong style="color:var(--gold)">${r.user}</strong><span style="color:var(--gold);font-size:.9rem">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</span></div><p style="font-size:.85rem;color:var(--text-secondary);line-height:1.6">${r.text}</p></div>`).join('');
+}
+loadReviews();
+
+function switchAuthTab(t){
+  document.getElementById('tabLogin').style.color=t==='login'?'var(--gold)':'var(--text-muted)';
+  document.getElementById('tabLogin').style.borderBottomColor=t==='login'?'var(--gold)':'transparent';
+  document.getElementById('tabRegister').style.color=t==='register'?'var(--gold)':'var(--text-muted)';
+  document.getElementById('tabRegister').style.borderBottomColor=t==='register'?'var(--gold)':'transparent';
+  document.getElementById('formLogin').style.display=t==='login'?'block':'none';
+  document.getElementById('formRegister').style.display=t==='register'?'block':'none';
+}
+
+function doRegister(){
+  const u=document.getElementById('regUser').value.trim();
+  const p=document.getElementById('regPass').value;
+  const p2=document.getElementById('regPass2').value;
+  const m=document.getElementById('regMuslim').checked;
+  const err=document.getElementById('regError');
+  if(!u||!p){err.style.display='block';err.textContent='Plotëso të gjitha fushat / Fill all fields.';return}
+  if(!m){err.style.display='block';err.textContent='Vetëm muslimanët mund të regjistrohen / Only Muslims can register.';return}
+  if(p!==p2){err.style.display='block';err.textContent='Fjalëkalimet nuk përputhen / Passwords do not match.';return}
+  if(p.length<3){err.style.display='block';err.textContent='Fjalëkalimi duhet të ketë të paktën 3 karaktere / Password must be at least 3 chars.';return}
+  let users=JSON.parse(localStorage.getItem('nurUsers')||'{}');
+  if(users[u]){err.style.display='block';err.textContent='Ky username ekziston / Username already exists.';return}
+  users[u]=p;localStorage.setItem('nurUsers',JSON.stringify(users));
+  err.style.display='none';currentUser=u;showUserBox();
+}
+
+function doLogin(){
+  const u=document.getElementById('loginUser').value.trim();
+  const p=document.getElementById('loginPass').value;
+  const err=document.getElementById('loginError');
+  let users=JSON.parse(localStorage.getItem('nurUsers')||'{}');
+  if(!users[u]||users[u]!==p){err.style.display='block';err.textContent='Username ose fjalëkalim i gabuar / Wrong username or password.';return}
+  err.style.display='none';currentUser=u;showUserBox();
+}
+
+function showUserBox(){
+  document.getElementById('authBox').style.display='none';
+  document.getElementById('userBox').style.display='block';
+  document.getElementById('displayName').textContent=currentUser;
+}
+
+function doLogout(){
+  currentUser=null;userStars=0;
+  document.getElementById('authBox').style.display='block';
+  document.getElementById('userBox').style.display='none';
+  document.getElementById('loginUser').value='';
+  document.getElementById('loginPass').value='';
+  document.getElementById('regUser').value='';document.getElementById('regPass').value='';document.getElementById('regPass2').value='';
+  resetStars();
+}
+
+function hoverStar(n){const s=document.querySelectorAll('#starPicker span');s.forEach((el,i)=>{el.style.color=i<n?'var(--gold)':'var(--border)'})}
+function resetStars(){const s=document.querySelectorAll('#starPicker span');s.forEach((el,i)=>{el.style.color=i<userStars?'var(--gold)':'var(--border)'})}
+function setStars(n){userStars=n;resetStars()}
+
+function submitReview(){
+  const t=document.getElementById('reviewText').value.trim();
+  if(!t||userStars===0){alert('Jep një vlerësim me yje dhe shkruaj një tekst / Rate with stars and write a review.');return}
+  let reviews=JSON.parse(localStorage.getItem('nurReviews')||'null')||seedReviews.slice();
+  reviews.unshift({user:currentUser,stars:userStars,text:t});
+  localStorage.setItem('nurReviews',JSON.stringify(reviews));
+  document.getElementById('reviewText').value='';userStars=0;resetStars();
+  loadReviews();
+}
+
+/* ── AUDIO PLAYER ── */
+function switchAudio(cat){
+  document.querySelectorAll('.audio-tab').forEach(b=>{b.style.background='transparent';b.style.color='var(--text-secondary)';b.style.borderColor='var(--border)'});
+  document.getElementById('atab'+cat.charAt(0).toUpperCase()+cat.slice(1)).style.background='var(--gold)';
+  document.getElementById('atab'+cat.charAt(0).toUpperCase()+cat.slice(1)).style.color='#0a0a08';
+  document.getElementById('atab'+cat.charAt(0).toUpperCase()+cat.slice(1)).style.borderColor='var(--gold)';
+  const cats={fiqh:'audioFiqh',aqidah:'audioAqidah',tafsir:'audioTafsir',books:'audioBooks'};
+  Object.entries(cats).forEach(([k,v])=>{document.getElementById(v).style.display=k===cat?'grid':'none'});
+}
+let listenCounts=JSON.parse(localStorage.getItem('nurListens')||'{}');
+function playAudio(el,url){
+  document.getElementById('audioPlayer').style.display='block';
+  document.getElementById('ytPlayer').src=url+'&autoplay=1';
+  document.getElementById('nowPlaying').textContent=el.dataset.title;
+  document.getElementById('audioPlayer').scrollIntoView({behavior:'smooth'});
+  const id=el.dataset.id;listenCounts[id]=(listenCounts[id]||0)+1;
+  localStorage.setItem('nurListens',JSON.stringify(listenCounts));
+  updateMostListened();
+}
+function closePlayer(){document.getElementById('audioPlayer').style.display='none';document.getElementById('ytPlayer').src=''}
+let mediaRecorder,recChunks=[];
+async function toggleRecording(){
+  const btn=document.getElementById('recBtn'),status=document.getElementById('recStatus');
+  if(mediaRecorder&&mediaRecorder.state==='recording'){
+    mediaRecorder.stop();btn.innerHTML='&#x25CF; <span class="sq">Inqizo</span><span class="en">Record</span>';
+    status.textContent='';return;
+  }
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    mediaRecorder=new MediaRecorder(stream);recChunks=[];
+    mediaRecorder.ondataavailable=e=>recChunks.push(e.data);
+    mediaRecorder.onstop=()=>{
+      const blob=new Blob(recChunks,{type:'audio/webm'});
+      document.getElementById('recAudio').src=URL.createObjectURL(blob);
+      document.getElementById('playRecBtn').style.display='inline-block';
+      document.getElementById('recStatus').textContent='Inqizimi u ruajt / Recording saved';
+    };
+    mediaRecorder.start();btn.innerHTML='&#x25A0; <span class="sq">Ndalo</span><span class="en">Stop</span>';
+    status.textContent='Duke inqizuar... / Recording...';
+  }catch(e){status.textContent='Nuk u lejua mikrofon / Mic denied'}
+}
+function playRecording(){document.getElementById('recAudio').play()}
+function updateMostListened(){
+  const sorted=Object.entries(listenCounts).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  if(!sorted.length){document.getElementById('mostListened').innerHTML='<p style="text-align:center;color:var(--text-muted);font-size:.85rem">Kliko mbi ligjëratat për t\'i dëgjuar.</p>';return}
+  const cards=document.querySelectorAll('.audio-card');
+  let html='<div style="display:flex;flex-direction:column;gap:.4rem">';
+  sorted.forEach(([id,count])=>{
+    cards.forEach(c=>{if(c.dataset.id===id)html+=`<div style="display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--border)"><span style="font-size:.84rem;color:var(--text-secondary)">&#x25B6; ${c.dataset.title}</span><span style="color:var(--gold);font-weight:700;font-size:.8rem">${count}&times;</span></div>`});
+  });
+  html+='</div>';document.getElementById('mostListened').innerHTML=html;
+}
+updateMostListened();
+</script>
+</body>
+</html>
